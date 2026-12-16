@@ -35,3 +35,7 @@
    *工程级整体技术方案（TDD）：Unity 6 `.asmdef` 单向依赖目录、自定义难度 `DifficultyProfile` 注入、多存档目录与原子防坏档协议、URP Forward+ & `LitPixelBillboard` 实时长阴影 Shader、Pure C# 模拟主循环、Addressables 分区流式与局部 NavMesh 增量烘焙、UI MVVM、FMOD 总线及自动化测试与 Steam Cloud 集成。*
 8. [08-开发任务拆解与里程碑计划.md](./docs/08-开发任务拆解与里程碑计划.md)  
    *M0→M5 工程级开发任务拆解、阶段出口门禁、程序启动与 GUI 可见节点速查及三条避坑红线。*
+9. [09-2D等距重构落地说明.md](./docs/09-2D等距重构落地说明.md)  
+   *当前可玩 2D 等距切片的实现口径、建筑/切层/UI/自动 QA 与已知边界。*
+10. [10-待实现缺口清单.md](./docs/10-待实现缺口清单.md)  
+   *对照完整 45 天目标盘点的待实现缺口，按 P0–P4 分级并给出建议的下一窗口 `/goal` 范围。*
