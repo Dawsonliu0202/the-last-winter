@@ -1,0 +1,246 @@
+[
+  {
+    "id": "windbreak_t1",
+    "partType": "WindbreakWall",
+    "tier": 1,
+    "name": "1级防风遮雨墙（纸箱塑料布）",
+    "windBlockValue": 0.4,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 20,
+    "ingredients": [
+      {
+        "id": "fuel_cardboard",
+        "count": 4
+      },
+      {
+        "id": "mat_plastic_sheet",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "windbreak_t2",
+    "partType": "WindbreakWall",
+    "tier": 2,
+    "name": "2级防风遮雨墙（碎木板彩条布）",
+    "windBlockValue": 0.75,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 35,
+    "ingredients": [
+      {
+        "id": "fuel_furniture_wood",
+        "count": 6
+      },
+      {
+        "id": "mat_plastic_sheet",
+        "count": 2
+      },
+      {
+        "id": "mat_wire",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "windbreak_t3",
+    "partType": "WindbreakWall",
+    "tier": 3,
+    "name": "3级防风堡垒（建筑木模板）",
+    "windBlockValue": 0.95,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 50,
+    "ingredients": [
+      {
+        "id": "mat_wood_plank",
+        "count": 8
+      },
+      {
+        "id": "mat_plastic_sheet",
+        "count": 3
+      },
+      {
+        "id": "mat_nails",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "sleep_t1",
+    "partType": "SleepingLayer",
+    "tier": 1,
+    "name": "1级睡垫（干硬纸板）",
+    "windBlockValue": 0.0,
+    "heatValue": -3.0,
+    "smokeReduction": 0,
+    "minutesCost": 10,
+    "ingredients": [
+      {
+        "id": "fuel_cardboard",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": "sleep_t2",
+    "partType": "SleepingLayer",
+    "tier": 2,
+    "name": "2级睡垫（泡沫板+汽车脚垫）",
+    "windBlockValue": 0.0,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 18,
+    "ingredients": [
+      {
+        "id": "mat_foam_pad",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "sleep_t3",
+    "partType": "SleepingLayer",
+    "tier": 3,
+    "name": "3级抬高木床+修补旧棉被",
+    "windBlockValue": 0.0,
+    "heatValue": 4.5,
+    "smokeReduction": 0,
+    "minutesCost": 45,
+    "ingredients": [
+      {
+        "id": "fuel_furniture_wood",
+        "count": 6
+      },
+      {
+        "id": "mat_nails",
+        "count": 4
+      },
+      {
+        "id": "mat_old_quilt",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "stove_t1",
+    "partType": "HeatStove",
+    "tier": 1,
+    "name": "1级露天砖块火堆",
+    "windBlockValue": 0.0,
+    "heatValue": 18.0,
+    "smokeReduction": 0,
+    "minutesCost": 15,
+    "ingredients": [
+      {
+        "id": "fuel_twig",
+        "count": 4
+      },
+      {
+        "id": "scrap_iron",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "stove_t2",
+    "partType": "HeatStove",
+    "tier": 2,
+    "name": "2级铁皮油桶炉（抗风翻倍）",
+    "windBlockValue": 0.0,
+    "heatValue": 28.0,
+    "smokeReduction": 1,
+    "minutesCost": 25,
+    "ingredients": [
+      {
+        "id": "mat_oil_barrel",
+        "count": 1
+      },
+      {
+        "id": "mat_wire",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "stove_t3",
+    "partType": "HeatStove",
+    "tier": 3,
+    "name": "3级封闭烟囱炉（无浓烟暴露）",
+    "windBlockValue": 0.0,
+    "heatValue": 30.0,
+    "smokeReduction": 3,
+    "minutesCost": 35,
+    "ingredients": [
+      {
+        "id": "mat_chimney_pipe",
+        "count": 3
+      },
+      {
+        "id": "mat_wire",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "func_alert_t1",
+    "partType": "AlertBell",
+    "tier": 1,
+    "name": "拉线易拉罐警戒器",
+    "windBlockValue": 0.0,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 12,
+    "ingredients": [
+      {
+        "id": "scrap_tin_can",
+        "count": 3
+      },
+      {
+        "id": "mat_string",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "func_storage_t1",
+    "partType": "StorageBox",
+    "tier": 1,
+    "name": "隐蔽储物木箱",
+    "windBlockValue": 0.0,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 25,
+    "ingredients": [
+      {
+        "id": "fuel_furniture_wood",
+        "count": 5
+      },
+      {
+        "id": "mat_lock",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "func_bench_t1",
+    "partType": "RepairBench",
+    "tier": 1,
+    "name": "简易修理与烹饪台",
+    "windBlockValue": 0.0,
+    "heatValue": 0.0,
+    "smokeReduction": 0,
+    "minutesCost": 30,
+    "ingredients": [
+      {
+        "id": "mat_wood_plank",
+        "count": 4
+      },
+      {
+        "id": "mat_iron_pot",
+        "count": 1
+      }
+    ]
+  }
+]

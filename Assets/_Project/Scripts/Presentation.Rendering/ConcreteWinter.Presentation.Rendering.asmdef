@@ -1,0 +1,19 @@
+{
+  "name": "ConcreteWinter.Presentation.Rendering",
+  "rootNamespace": "ConcreteWinter.Presentation.Rendering",
+  "references": [
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Simulation",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

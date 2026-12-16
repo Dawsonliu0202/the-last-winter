@@ -1,0 +1,17 @@
+{
+  "name": "ConcreteWinter.Core.Simulation",
+  "rootNamespace": "ConcreteWinter.Core.Simulation",
+  "references": [
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ConcreteWinter.Presentation.UI",
+  "rootNamespace": "ConcreteWinter.Presentation.UI",
+  "references": [
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data",
+    "ConcreteWinter.Core.Simulation",
+    "ConcreteWinter.Core.Persistence",
+    "UniTask",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ConcreteWinter.PlayMode.IntegrationTests",
+  "rootNamespace": "ConcreteWinter.Tests.PlayMode",
+  "references": [
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data",
+    "ConcreteWinter.Core.Simulation",
+    "ConcreteWinter.Core.Persistence",
+    "ConcreteWinter.Presentation.Rendering",
+    "ConcreteWinter.Presentation.World",
+    "ConcreteWinter.Presentation.UI",
+    "ConcreteWinter.App.Bootstrap",
+    "VContainer",
+    "UnityEngine.UI",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

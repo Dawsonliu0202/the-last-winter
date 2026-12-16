@@ -1,0 +1,44 @@
+[
+  {
+    "preset": "Story",
+    "displayName": "苟活 · 剧情体验",
+    "ambientTempOffsetCelsius": 4.0,
+    "thermalLossMultiplier": 0.7,
+    "hungerDrainMultiplier": 0.75,
+    "sanityDrainMultiplier": 0.65,
+    "lootRichnessMultiplier": 1.35,
+    "shopPriceMultiplier": 0.85,
+    "illnessChanceMultiplier": 0.5,
+    "enemyAggroMultiplier": 0.7,
+    "savePolicy": "FreeManualAndAuto",
+    "allowDeathRewindToMorning": true
+  },
+  {
+    "preset": "Standard",
+    "displayName": "寒冬 · 标准生存",
+    "ambientTempOffsetCelsius": 0.0,
+    "thermalLossMultiplier": 1.0,
+    "hungerDrainMultiplier": 1.0,
+    "sanityDrainMultiplier": 1.0,
+    "lootRichnessMultiplier": 1.0,
+    "shopPriceMultiplier": 1.0,
+    "illnessChanceMultiplier": 1.0,
+    "enemyAggroMultiplier": 1.0,
+    "savePolicy": "ShelterManualAndAuto",
+    "allowDeathRewindToMorning": false
+  },
+  {
+    "preset": "HardcoreIronman",
+    "displayName": "极寒 · 硬核铁人",
+    "ambientTempOffsetCelsius": -4.0,
+    "thermalLossMultiplier": 1.3,
+    "hungerDrainMultiplier": 1.25,
+    "sanityDrainMultiplier": 1.35,
+    "lootRichnessMultiplier": 0.75,
+    "shopPriceMultiplier": 1.2,
+    "illnessChanceMultiplier": 1.4,
+    "enemyAggroMultiplier": 1.3,
+    "savePolicy": "IronmanPermadeath",
+    "allowDeathRewindToMorning": false
+  }
+]

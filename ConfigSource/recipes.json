@@ -1,0 +1,148 @@
+[
+  {
+    "id": "craft_wire_hook",
+    "name": "自制铁丝垃圾钩",
+    "category": "FieldCraft",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 10,
+    "outputItemId": "tool_wire_hook",
+    "outputCount": 1,
+    "effectTag": "UnlockWireHook",
+    "ingredients": [
+      { "id": "mat_wire", "count": 1 },
+      { "id": "mat_cloth", "count": 1 }
+    ]
+  },
+  {
+    "id": "craft_oil_lamp",
+    "name": "自制易拉罐油灯",
+    "category": "FieldCraft",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 12,
+    "outputItemId": "tool_oil_lamp",
+    "outputCount": 1,
+    "effectTag": "UnlockOilLamp",
+    "ingredients": [
+      { "id": "scrap_tin_can", "count": 1 },
+      { "id": "med_alcohol", "count": 1 },
+      { "id": "mat_string", "count": 1 }
+    ]
+  },
+  {
+    "id": "craft_coat_newspaper_lining",
+    "name": "军大衣塞旧报纸衬里",
+    "category": "GearUpgrade",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 18,
+    "outputItemId": "",
+    "outputCount": 0,
+    "effectTag": "CoatNewspaperLining",
+    "ingredients": [
+      { "id": "mat_newspaper", "count": 6 },
+      { "id": "mat_sewing_kit", "count": 1 }
+    ]
+  },
+  {
+    "id": "craft_coat_cotton_lining",
+    "name": "军大衣缝棉絮加厚",
+    "category": "GearUpgrade",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 25,
+    "outputItemId": "",
+    "outputCount": 0,
+    "effectTag": "CoatCottonLining",
+    "ingredients": [
+      { "id": "mat_cotton", "count": 3 },
+      { "id": "mat_sewing_kit", "count": 1 }
+    ]
+  },
+  {
+    "id": "craft_backpack_expand",
+    "name": "背包防水扩容 (16格)",
+    "category": "GearUpgrade",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 22,
+    "outputItemId": "",
+    "outputCount": 0,
+    "effectTag": "ExpandBackpack16",
+    "ingredients": [
+      { "id": "mat_plastic_sheet", "count": 2 },
+      { "id": "mat_wire", "count": 1 },
+      { "id": "mat_string", "count": 1 }
+    ]
+  },
+  {
+    "id": "craft_sharpen_axe",
+    "name": "消防斧磨刃保养",
+    "category": "GearUpgrade",
+    "requiresFire": false,
+    "requiresIronPot": false,
+    "minutesCost": 15,
+    "outputItemId": "",
+    "outputCount": 0,
+    "effectTag": "SharpenFireAxe",
+    "ingredients": [
+      { "id": "mat_whetstone", "count": 1 }
+    ]
+  },
+  {
+    "id": "cook_boil_snow_water",
+    "name": "铁盆融雪烧开水",
+    "category": "StoveCook",
+    "requiresFire": true,
+    "requiresIronPot": true,
+    "minutesCost": 15,
+    "outputItemId": "food_boiled_water",
+    "outputCount": 1,
+    "effectTag": "BoilSnowWater",
+    "ingredients": []
+  },
+  {
+    "id": "cook_noodles_vinegar",
+    "name": "铁盆煮挂面加醋（废土大餐）",
+    "category": "StoveCook",
+    "requiresFire": true,
+    "requiresIronPot": true,
+    "minutesCost": 20,
+    "outputItemId": "food_noodles_vinegar",
+    "outputCount": 1,
+    "effectTag": "CookNoodles",
+    "ingredients": [
+      { "id": "food_raw_noodles", "count": 1 },
+      { "id": "food_vinegar", "count": 1 }
+    ]
+  },
+  {
+    "id": "cook_heat_spam",
+    "name": "炉火加热午餐肉罐头",
+    "category": "StoveCook",
+    "requiresFire": true,
+    "requiresIronPot": false,
+    "minutesCost": 10,
+    "outputItemId": "food_hot_spam",
+    "outputCount": 1,
+    "effectTag": "HeatSpam",
+    "ingredients": [
+      { "id": "food_canned_spam", "count": 1 }
+    ]
+  },
+  {
+    "id": "cook_toast_bread",
+    "name": "火旁烤热临期面包",
+    "category": "StoveCook",
+    "requiresFire": true,
+    "requiresIronPot": false,
+    "minutesCost": 8,
+    "outputItemId": "food_warm_bread",
+    "outputCount": 1,
+    "effectTag": "ToastBread",
+    "ingredients": [
+      { "id": "food_bakery_bread", "count": 1 }
+    ]
+  }
+]

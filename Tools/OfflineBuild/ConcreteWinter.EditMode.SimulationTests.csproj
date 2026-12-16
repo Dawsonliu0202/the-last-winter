@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>ConcreteWinter.Tests.EditMode</RootNamespace>
+    <AssemblyName>ConcreteWinter.EditMode.SimulationTests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Assets\Tests\EditMode.SimulationTests\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ConcreteWinter.Core.Contracts.csproj" />
+    <ProjectReference Include="ConcreteWinter.Core.Data.csproj" />
+    <ProjectReference Include="ConcreteWinter.Core.Simulation.csproj" />
+    <ProjectReference Include="ConcreteWinter.Core.Persistence.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

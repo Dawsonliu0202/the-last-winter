@@ -1,0 +1,72 @@
+[
+  {
+    "stageId": "FreezingRain",
+    "displayName": "深秋冻雨",
+    "startDay": 1,
+    "endDay": 12,
+    "dayMeanTempC": 0.0,
+    "nightMinTempC": -5.5,
+    "baseWindLevel": 4,
+    "baseWetnessRatePerMin": 0.008,
+    "baseSnowLevel": 0.05,
+    "sunriseMinutes": 390,
+    "sunsetMinutes": 1050,
+    "visibilityMeters": 35.0
+  },
+  {
+    "stageId": "EarlySnow",
+    "displayName": "初冬降雪",
+    "startDay": 13,
+    "endDay": 26,
+    "dayMeanTempC": -6.5,
+    "nightMinTempC": -14.5,
+    "baseWindLevel": 5,
+    "baseWetnessRatePerMin": 0.003,
+    "baseSnowLevel": 0.45,
+    "sunriseMinutes": 420,
+    "sunsetMinutes": 1000,
+    "visibilityMeters": 24.0
+  },
+  {
+    "stageId": "ExtremeBlizzard",
+    "displayName": "极寒暴雪",
+    "startDay": 27,
+    "endDay": 40,
+    "dayMeanTempC": -17.5,
+    "nightMinTempC": -27.0,
+    "baseWindLevel": 7,
+    "baseWetnessRatePerMin": 0.002,
+    "baseSnowLevel": 0.92,
+    "sunriseMinutes": 450,
+    "sunsetMinutes": 960,
+    "visibilityMeters": 8.0
+  },
+  {
+    "stageId": "SpringThaw",
+    "displayName": "春寒冻融",
+    "startDay": 41,
+    "endDay": 45,
+    "dayMeanTempC": 1.5,
+    "nightMinTempC": -7.5,
+    "baseWindLevel": 4,
+    "baseWetnessRatePerMin": 0.006,
+    "baseSnowLevel": 0.35,
+    "sunriseMinutes": 380,
+    "sunsetMinutes": 1060,
+    "visibilityMeters": 30.0
+  },
+  {
+    "stageId": "EndlessColdSnap",
+    "displayName": "无尽寒冬",
+    "startDay": 46,
+    "endDay": 999999,
+    "dayMeanTempC": -14.0,
+    "nightMinTempC": -25.0,
+    "baseWindLevel": 6,
+    "baseWetnessRatePerMin": 0.0025,
+    "baseSnowLevel": 0.85,
+    "sunriseMinutes": 440,
+    "sunsetMinutes": 970,
+    "visibilityMeters": 12.0
+  }
+]

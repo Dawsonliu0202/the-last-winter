@@ -1,0 +1,24 @@
+{
+  "name": "ConcreteWinter.App.Bootstrap",
+  "rootNamespace": "ConcreteWinter.App.Bootstrap",
+  "references": [
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data",
+    "ConcreteWinter.Core.Simulation",
+    "ConcreteWinter.Core.Persistence",
+    "ConcreteWinter.Presentation.Rendering",
+    "ConcreteWinter.Presentation.World",
+    "ConcreteWinter.Presentation.UI",
+    "VContainer",
+    "UniTask"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
