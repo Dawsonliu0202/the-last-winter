@@ -1,0 +1,24 @@
+{
+  "name": "ConcreteWinter.Iso.Editor",
+  "rootNamespace": "ConcreteWinter.Iso.Editor",
+  "references": [
+    "ConcreteWinter.Iso.Core",
+    "ConcreteWinter.Iso.Presentation",
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data",
+    "ConcreteWinter.Core.Simulation",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

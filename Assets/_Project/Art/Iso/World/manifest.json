@@ -1,0 +1,2824 @@
+{
+  "pack": "Concrete Winter - Isometric World Pixel Art Pack",
+  "version": "1.0.0",
+  "generator": "Tools/ArtGen/IsoWorld/generate_iso_world.py",
+  "source_of_truth": "Tools/ArtGen/IsoWorld/ (palette.py, pixelkit.py, iso.py, tiles.py, walls.py, propkit.py, props.py, props_b.py, characters.py, preview.py)",
+  "art_direction": "1990s PC survival game; cold slate/blue-grey winter city, warm amber/fire light as the only saturated warm accent; worn concrete, old brick, snow, rust; chunky silhouettes, hand-pixelled shading, dithering, edge wear. 32 px per metre, nearest-neighbour, no anti-aliasing. All artwork original and procedurally generated.",
+  "palette": {
+    "anchors": {
+      "night": "#10161d",
+      "slate": [
+        "#1c2732",
+        "#2b3a47",
+        "#42535f"
+      ],
+      "snow": [
+        "#aebbc6",
+        "#dbe5e8",
+        "#f4f6f2"
+      ],
+      "rust": "#6e3e2c",
+      "red": "#b23d2b",
+      "amber": [
+        "#e08a2e",
+        "#ffbb5c"
+      ],
+      "fire": "#ffe7a0",
+      "coat_green": "#394a35"
+    },
+    "extended_palette": {
+      "NIGHT": "#10161d",
+      "OUTLINE": "#090d12",
+      "SLATE_0": "#1c2732",
+      "SLATE_1": "#2b3a47",
+      "SLATE_2": "#42535f",
+      "SLATE_3": "#5b6f7d",
+      "SLATE_4": "#7d909c",
+      "CONCRETE_D": "#37454f",
+      "CONCRETE": "#55666f",
+      "CONCRETE_HI": "#76868d",
+      "CONCRETE_LT": "#97a3a4",
+      "SNOW_SH": "#7f91a0",
+      "SNOW_DIM": "#aebbc6",
+      "SNOW_MID": "#dbe5e8",
+      "SNOW_HI": "#f4f6f2",
+      "RUST_D": "#4a2a1e",
+      "RUST": "#6e3e2c",
+      "RUST_HI": "#905638",
+      "RED_D": "#6f241b",
+      "RED": "#b23d2b",
+      "RED_HI": "#d6553c",
+      "AMBER_D": "#8f4f1c",
+      "AMBER": "#e08a2e",
+      "AMBER_HI": "#ffbb5c",
+      "FIRE": "#ffe7a0",
+      "GREEN_D": "#263322",
+      "GREEN": "#394a35",
+      "GREEN_HI": "#4e6246",
+      "OLIVE": "#63704a",
+      "OLIVE_HI": "#82875a",
+      "WOOD_D": "#3a2a20",
+      "WOOD": "#5a4131",
+      "WOOD_HI": "#7c5c40",
+      "WOOD_LT": "#9c7c54",
+      "CARD_D": "#5d4632",
+      "CARD": "#8a6746",
+      "CARD_HI": "#ad895e",
+      "METAL_D": "#1d262d",
+      "METAL": "#3c4953",
+      "METAL_HI": "#667985",
+      "METAL_LT": "#93a3ad",
+      "STEEL_HI": "#c3ced2",
+      "SKIN_D": "#7d5f50",
+      "SKIN": "#a8836c",
+      "SKIN_HI": "#c7a58c",
+      "MASK_SH": "#9aa3aa",
+      "MASK": "#cfd3d0",
+      "MASK_HI": "#f0efe8",
+      "PLASTER_D": "#6c7070",
+      "PLASTER": "#94978e",
+      "PLASTER_HI": "#b3b5a6",
+      "GLASS_D": "#15212a",
+      "GLASS": "#243a47",
+      "GLASS_HI": "#5f8797",
+      "ICE_D": "#3f6274",
+      "ICE": "#6f9aa8",
+      "ICE_HI": "#b6d6da",
+      "WARM_D": "#5e3519",
+      "WARM": "#9c5c26",
+      "WARM_HI": "#d07f2e",
+      "WARM_GLOW": "#ffbb5c",
+      "WARM_CORE": "#ffe7a0",
+      "TEAL_D": "#1f3134",
+      "TEAL": "#35575a"
+    },
+    "unique_rgb_colours_in_pack": 62,
+    "note": "All non-FX pixels use palette colours with binary alpha; FX glows/smoke use palette colours with quantised alpha."
+  },
+  "conventions": {
+    "pixel_density": "32 px per metre; 1 world tile = 64x32 px isometric diamond",
+    "alpha": "RGBA PNG, hard edges, no anti-aliasing; non-FX sprites use alpha 0 or 255 only",
+    "tiles": "64x32 diamond, 2:1 pixel staircase (rows have 2,6,10,...,62,62,...,6,2 opaque pixels); centre (32,16); opaque inside, transparent corners.",
+    "wall_blocks": "64x104 canvas. Top diamond rows 0..31 (= y 72..103 in y-up space). Vertical faces are 72 px tall and hang from the cap's lower edges; left (SW) face columns 0..31 lit, right (SE) face columns 32..63 shaded. Faces meet in a V with the base diamond's bottom tip at image (32,103) = (32,0) y-up. Footprint = one ground tile under the top cap.",
+    "wall_grid_placement": "Blit image top-left at (tile_x, tile_y - 72) for a wall standing on that tile.",
+    "props": "Bottom-centre of the PNG is the base anchor: anchor_px = (width//2, height-1). For cuboid props this is the lowest (south) corner of the footprint diamond. Ground shadows are opaque dithered pixels, included in the sprite.",
+    "character_sheets": "Uniform grids, no padding beyond the cell. Rows are facing directions, columns are animation frames. Feet sit at the bottom-centre of each cell (ground shadow included). Sheet background is fully transparent.",
+    "directions": {
+      "0": "S",
+      "1": "SW",
+      "2": "W",
+      "3": "NW",
+      "4": "N",
+      "5": "NE",
+      "6": "E",
+      "7": "SE"
+    },
+    "direction_rotation": "Rows are ordered S, SW, W, NW, N, NE, E, SE (viewed from above, clockwise from down-screen through screen-right).",
+    "flame_overlay": {
+      "frames": [
+        "prop_fire_flame_0.png",
+        "prop_fire_flame_1.png",
+        "prop_fire_flame_2.png",
+        "prop_fire_flame_3.png"
+      ],
+      "frame_size": [
+        32,
+        40
+      ],
+      "fps": 8,
+      "loop": true,
+      "frame_anchor": "bottom-center (16, 39)",
+      "place_bottom_center_at_px_in_fire_barrel": [
+        32,
+        60
+      ],
+      "note": "Draw flames over prop_fire_barrel.png with the frame's bottom-centre placed at (32,60) in fire_barrel image pixels; add fx_glow beneath for light."
+    },
+    "fx": "fx_glow.png and fx_smoke_puff.png are the only semi-transparent files (alpha blended / dithered)."
+  },
+  "summary": {
+    "png_file_count": 89,
+    "tile_count": 21,
+    "ground_tile_count": 16,
+    "roof_tile_count": 5,
+    "wall_block_count": 11,
+    "door_block_count": 3,
+    "prop_count": 43,
+    "flame_frame_count": 4,
+    "fx_count": 4,
+    "character_sheet_count": 3,
+    "blocking_props": [
+      "prop_fire_barrel.png",
+      "prop_crate_a.png",
+      "prop_crate_b.png",
+      "prop_trash_can.png",
+      "prop_dumpster.png",
+      "prop_shelf_stocked.png",
+      "prop_shelf_empty.png",
+      "prop_fridge.png",
+      "prop_counter.png",
+      "prop_cot.png",
+      "prop_wardrobe.png",
+      "prop_table.png",
+      "prop_chair.png",
+      "prop_streetlamp.png",
+      "prop_abandoned_car.png",
+      "prop_overpass_column.png",
+      "prop_road_barrier.png",
+      "prop_bare_tree.png",
+      "prop_snowbank_a.png",
+      "prop_snowbank_b.png",
+      "prop_trashbags.png",
+      "prop_scrap_pile.png",
+      "prop_chain_fence.png",
+      "prop_store_sign.png",
+      "prop_street_sign.png",
+      "prop_bench.png",
+      "sign_pharmacy.png",
+      "sign_bakery.png",
+      "sign_repair.png",
+      "sign_residential.png",
+      "sign_bus.png",
+      "prop_roof_vent.png",
+      "prop_roof_chimney.png",
+      "prop_roof_ac.png",
+      "prop_roof_watertank.png"
+    ]
+  },
+  "preview": {
+    "path_from_repo_root": "Tools/ArtGen/IsoWorld/preview.png",
+    "path_relative_to_manifest": "../../../../Tools/ArtGen/IsoWorld/preview.png",
+    "description": "Contact sheet: every tile, wall, prop, FX and character frame on a dark (#10161d) and a snow (#aebbc6) background, plus composed vignettes."
+  },
+  "assets": [
+    {
+      "file": "tile_road_a.png",
+      "type": "ground_tile",
+      "category": "road",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Dark wet asphalt with twin tyre ruts, gentle snow patches (~18% snow-family pixels), sparse aggregate and two hairline cracks. Default road tile; big soft shapes, low speckle."
+    },
+    {
+      "file": "tile_road_b.png",
+      "type": "ground_tile",
+      "category": "road",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Darker asphalt with heavier soft snow drifts (~22% snow), slushy ruts, a freshly patched dark asphalt square and a pothole with a packed-snow lip."
+    },
+    {
+      "file": "tile_road_c.png",
+      "type": "ground_tile",
+      "category": "road",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Dark asphalt with gentle snow patches (~22%), worn amber lane paint along one edge, a cast-iron manhole cover half covered in soft snow and a hairline crack."
+    },
+    {
+      "file": "tile_sidewalk_a.png",
+      "type": "ground_tile",
+      "category": "sidewalk",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "2x2 concrete slabs in close flat tones, dark joints with snow caught in them, one soft snow patch and a hairline crack."
+    },
+    {
+      "file": "tile_sidewalk_b.png",
+      "type": "ground_tile",
+      "category": "sidewalk",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "3x3 pavers with a wind-piled snow drift banked into one corner and a soft damp patch."
+    },
+    {
+      "file": "tile_snow_a.png",
+      "type": "ground_tile",
+      "category": "snow",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Soft wind-rippled deep snow: large pale blue-grey drifts, restrained crest highlights and a few sparkle pixels."
+    },
+    {
+      "file": "tile_snow_b.png",
+      "type": "ground_tile",
+      "category": "snow",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Soft drifted snow crossed by three low-contrast boot prints (darker sole, tiny pale lip)."
+    },
+    {
+      "file": "tile_snow_c.png",
+      "type": "ground_tile",
+      "category": "snow",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Wind-scoured snow with one low-contrast hollow of frozen blue-grey earth and two dry grass tufts."
+    },
+    {
+      "file": "tile_snow_dirt.png",
+      "type": "ground_tile",
+      "category": "snow",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Trampled slush path: broad brown mud patches along the v axis with snow lying between them and two slush boot prints."
+    },
+    {
+      "file": "tile_ice.png",
+      "type": "ground_tile",
+      "category": "snow",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Frozen puddle on dark asphalt: blue-white ice, stress cracks and glints."
+    },
+    {
+      "file": "tile_under_a.png",
+      "type": "ground_tile",
+      "category": "under_bridge",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Sheltered bridge-deck concrete: soft damp stains, expansion joints, a frozen puddle and wind-blown snow along one edge."
+    },
+    {
+      "file": "tile_under_b.png",
+      "type": "ground_tile",
+      "category": "under_bridge",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Under-bridge concrete strip with a drain grate, broad rust sediment, a frozen puddle and a smooth wind-blown snow wedge from the other side."
+    },
+    {
+      "file": "tile_floor_store_a.png",
+      "type": "ground_tile",
+      "category": "store_floor",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Calm worn shop vinyl: two close dark tones (grey-green GREEN + dark teal-grey CONCRETE_D), large 2x2 seams with a faint worn bevel, one soft damp stain, one light scuff. No cream, no black/white checker, no moss."
+    },
+    {
+      "file": "tile_floor_store_b.png",
+      "type": "ground_tile",
+      "category": "store_floor",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Slightly more worn shop vinyl (same close GREY-green / teal-grey tones): heavier soft damp stain, one cracked tile with a chipped lip and a dragged damp slush track with a few blue-grey flecks (~1% snow-family pixels)."
+    },
+    {
+      "file": "tile_floor_home_a.png",
+      "type": "ground_tile",
+      "category": "home_floor",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Warm worn wood planks (boards run along the v axis) with grain, nails, a knot and worn edges."
+    },
+    {
+      "file": "tile_floor_home_b.png",
+      "type": "ground_tile",
+      "category": "home_floor",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Aged dark wood planks (boards run along the u axis) with damp stain and replacement boards."
+    },
+    {
+      "file": "tile_roof_snow.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Snow-buried roof plane with battens hinted through the drift and exposed shingle tips at the lower edge."
+    },
+    {
+      "file": "tile_roof_store.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Dark tar / sheet-metal shop roof: rolled laps along u and v, two close slate tones, broad low-contrast snow drifts (~29% snow-family pixels, mostly SNOW_DIM) and a small vent stack. No per-pixel flecks or black/white speckle."
+    },
+    {
+      "file": "tile_roof_home.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Weathered shingle courses with mossy joints and snow lying on the upper lip of each course; calmer per-shingle tones (no RUST_HI flecks), snow caps and drifts."
+    },
+    {
+      "file": "tile_roof_rust.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Corrugated rusty iron roof: ribs along v, sheet laps with rivets, broad oxide patches and snow caught in the valleys (~33% snow-family pixels)."
+    },
+    {
+      "file": "tile_roof_tar.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Smooth dark tar-paper roof: rolled laps along v, a newer rectangular repair patch, sparse grit, snow lines on the laps and soft snow patches (~30% snow)."
+    },
+    {
+      "file": "wall_brick_a.png",
+      "type": "wall_block",
+      "category": "brick",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Old red-brown brick with staggered courses, soot, chipped corners, snow-drift base and icicles; top cap snow over gravel."
+    },
+    {
+      "file": "wall_brick_b.png",
+      "type": "wall_block",
+      "category": "brick",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Same brickwork with a boarded-up window (nails, snow sill, icicles), a chipped plaster scar and a sooty top."
+    },
+    {
+      "file": "wall_concrete_a.png",
+      "type": "wall_block",
+      "category": "concrete",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Board-formed concrete panels: lift joints, form-tie holes, water stains, cracks and a snow drift at the base."
+    },
+    {
+      "file": "wall_concrete_b.png",
+      "type": "wall_block",
+      "category": "concrete",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Concrete with an exposed-aggregate/rebar scar, hazard chevrons near the base and a chipped stencil 'B2'."
+    },
+    {
+      "file": "wall_store_a.png",
+      "type": "wall_block",
+      "category": "store",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop front with two big warm-lit glass panes (stocked shelves, reflections), metal frames and a glowing '24H' fascia."
+    },
+    {
+      "file": "wall_store_b.png",
+      "type": "wall_block",
+      "category": "store",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop front variant: one smashed pane per face (shards, planks) while the other pane still glows; '24H' fascia."
+    },
+    {
+      "file": "wall_home_a.png",
+      "type": "wall_block",
+      "category": "home",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Dirty plaster with timber frame, corner braces, warm-lit window (curtains, snow sill, icicles) and warm light spill."
+    },
+    {
+      "file": "wall_home_b.png",
+      "type": "wall_block",
+      "category": "home",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Clapboard timber siding with a small boarded-up cold window, icicles and snow drift."
+    },
+    {
+      "file": "wall_plaster_a.png",
+      "type": "wall_block",
+      "category": "plaster",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Aged pale plaster facade: broad damp stains, warm 4-pane window with dirty glass and curtains, timber lintel, exposed-brick scar, snow sill/icicles and a bracketed metal drainpipe on the right."
+    },
+    {
+      "file": "wall_plaster_b.png",
+      "type": "wall_block",
+      "category": "plaster",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Aged pale plaster with a closed roller shutter (slats, dents, rust, padlock), painted fascia '27', small high cold window, exposed-brick scar and a drainpipe on the left."
+    },
+    {
+      "file": "wall_brick_c.png",
+      "type": "wall_block",
+      "category": "brick",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Darker, sootier brick with two narrow sash windows (paired spacing instead of one central window), cold glass, snow sills/icicles and a snow drift at the base."
+    },
+    {
+      "file": "door_store.png",
+      "type": "door_block",
+      "category": "door",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Double glass shop doors: warm panes, push bars, kick plates, '24H' fascia, snow at the threshold."
+    },
+    {
+      "file": "door_wood.png",
+      "type": "door_block",
+      "category": "door",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plank door in a brick surround: iron strap hinges, ring handle, small dim window, stone threshold and snow."
+    },
+    {
+      "file": "door_metal.png",
+      "type": "door_block",
+      "category": "door",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Riveted steel service door: barred window, hazard chevrons, lever handle, label plate, diagonal brace and rust streaks."
+    },
+    {
+      "file": "prop_fire_barrel.png",
+      "type": "prop",
+      "category": "fire",
+      "size": [
+        64,
+        96
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        95
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Metal burn barrel with embers, rust, a glowing draft hole and snow at the foot. Overlay the flame frames bottom-center at [32, 60] (image px of this file).",
+      "flame_overlay": {
+        "frames": [
+          "prop_fire_flame_0.png",
+          "prop_fire_flame_1.png",
+          "prop_fire_flame_2.png",
+          "prop_fire_flame_3.png"
+        ],
+        "frame_size": [
+          32,
+          40
+        ],
+        "fps": 8,
+        "loop": true,
+        "frame_anchor": "bottom-center (16, 39)",
+        "place_bottom_center_at_px_in_fire_barrel": [
+          32,
+          60
+        ],
+        "note": "Draw flames over prop_fire_barrel.png with the frame's bottom-centre placed at (32,60) in fire_barrel image pixels; add fx_glow beneath for light."
+      }
+    },
+    {
+      "file": "prop_bedroll.png",
+      "type": "prop",
+      "category": "bedding",
+      "size": [
+        56,
+        40
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        28,
+        39
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Rolled olive blanket bedroll with leather straps, buckles, snow dusting; sleep/rest interaction spot."
+    },
+    {
+      "file": "prop_crate_a.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        48,
+        56
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        24,
+        55
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Small nailed wooden crate with batten frame, diagonal brace, snow cap and 'A1' stencil."
+    },
+    {
+      "file": "prop_crate_b.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        56,
+        60
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        28,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Larger crate with vertical planks, steel corner brackets, red stencil bar, tarp corner and 'B7' mark."
+    },
+    {
+      "file": "prop_cardboard_box.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        46,
+        46
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        23,
+        45
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Open cardboard box with four flaps, dark interior, tape and snow dusting. Kept non-blocking (light lootable)."
+    },
+    {
+      "file": "prop_trash_can.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        32,
+        52
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        16,
+        51
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Ribbed metal garbage can, lid askew, snow on the lid, rust at the base."
+    },
+    {
+      "file": "prop_dumpster.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        84,
+        70
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        42,
+        69
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Green steel dumpster with pressed ribs, two lids, snow, rust, casters and a 'CITY' stencil."
+    },
+    {
+      "file": "prop_shelf_stocked.png",
+      "type": "prop",
+      "category": "furniture_store",
+      "size": [
+        72,
+        92
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        36,
+        91
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Stocked shop shelving unit: warm shelf strips, four rows of goods, red price poster on the end panel."
+    },
+    {
+      "file": "prop_shelf_empty.png",
+      "type": "prop",
+      "category": "furniture_store",
+      "size": [
+        72,
+        92
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        36,
+        91
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Looted shelving unit: sparse goods, one tipped can, cobwebs, torn poster."
+    },
+    {
+      "file": "prop_fridge.png",
+      "type": "prop",
+      "category": "furniture_store",
+      "size": [
+        60,
+        92
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        30,
+        91
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Glass-door drinks cooler: warm-lit interior with bottles/cans, 'COLD' header, handle, side vents, snow top."
+    },
+    {
+      "file": "prop_counter.png",
+      "type": "prop",
+      "category": "furniture_store",
+      "size": [
+        84,
+        64
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        42,
+        63
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Checkout counter: wooden front with faded red stripe, laminate top, cash register, carton, steaming mug."
+    },
+    {
+      "file": "prop_cot.png",
+      "type": "prop",
+      "category": "furniture_home",
+      "size": [
+        84,
+        56
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        42,
+        55
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Folding cot: metal legs, olive canvas, red blanket, pale pillow, snow at the foot."
+    },
+    {
+      "file": "prop_wardrobe.png",
+      "type": "prop",
+      "category": "furniture_home",
+      "size": [
+        64,
+        96
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        95
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Tall two-door wooden wardrobe with panelled doors, carved rosettes, brass knobs and cornice."
+    },
+    {
+      "file": "prop_table.png",
+      "type": "prop",
+      "category": "furniture_home",
+      "size": [
+        72,
+        54
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        36,
+        53
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Wooden table with planks, cup ring, mug, note and a small burning candle stub."
+    },
+    {
+      "file": "prop_chair.png",
+      "type": "prop",
+      "category": "furniture_home",
+      "size": [
+        40,
+        56
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        20,
+        55
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Wooden chair with slatted back, snow on the seat and slats."
+    },
+    {
+      "file": "prop_streetlamp.png",
+      "type": "prop",
+      "category": "street",
+      "size": [
+        44,
+        132
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        22,
+        131
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Tall curved street lamp: warm glass lantern, snow cap, icicles, district plate 'G7'."
+    },
+    {
+      "file": "prop_abandoned_car.png",
+      "type": "prop",
+      "category": "vehicle",
+      "size": [
+        136,
+        92
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        68,
+        91
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Abandoned teal estate car: rust blooms, snow-covered roof and bonnet, frosted/smashed windows, flat tyres, licence plate."
+    },
+    {
+      "file": "prop_overpass_column.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        56,
+        132
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        28,
+        131
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Tall concrete bridge pier: form seams, cracks, hazard chevrons, rebar scar, moss, snow at base and on the capital."
+    },
+    {
+      "file": "prop_road_barrier.png",
+      "type": "prop",
+      "category": "street",
+      "size": [
+        72,
+        44
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        36,
+        43
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Striped amber/black road barricade on wooden A-frames, reflectors, snow cap."
+    },
+    {
+      "file": "prop_bare_tree.png",
+      "type": "prop",
+      "category": "nature",
+      "size": [
+        76,
+        124
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        38,
+        123
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Gnarled leafless street tree with snow resting on the branches and a snow mound at the roots."
+    },
+    {
+      "file": "prop_snowbank_a.png",
+      "type": "prop",
+      "category": "nature",
+      "size": [
+        64,
+        40
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        39
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Shoveled snow mound with a small second lump, a buried twig and sparkles."
+    },
+    {
+      "file": "prop_snowbank_b.png",
+      "type": "prop",
+      "category": "nature",
+      "size": [
+        80,
+        44
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        40,
+        43
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Wide two-hump drift with an exposed curb, tracks and snow dusting."
+    },
+    {
+      "file": "prop_trashbags.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        58,
+        50
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        29,
+        49
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Pile of dark plastic trash bags (one green), tied knots, a split bag spilling cans/cardboard, snow dusting."
+    },
+    {
+      "file": "prop_scrap_pile.png",
+      "type": "prop",
+      "category": "clutter",
+      "size": [
+        74,
+        58
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        37,
+        57
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Scrap heap: corrugated sheet, car door, old tyre, pipe, hubcap, bent rebar and offcuts."
+    },
+    {
+      "file": "prop_chain_fence.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        68,
+        84
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        34,
+        83
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Chain-link fence panel with two metal posts, top rail, snow, a torn hole, a warning tag and concrete footings."
+    },
+    {
+      "file": "prop_store_sign.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Large standing shop sign with a glowing '24H' (scale-4 pixel font), 'OPEN' plate, icicles and snow. Posts block; board is overhead."
+    },
+    {
+      "file": "prop_street_sign.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        40,
+        76
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        20,
+        75
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Street-name sign on a metal pole: '5TH ST' and 'GH-7' district plates, snow caps and icicles."
+    },
+    {
+      "file": "prop_awning.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        80,
+        52
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        40,
+        51
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Red/cream striped market awning with scalloped valance, metal posts, snow on the ridge and icicles. Overhead canopy; intended non-blocking between posts."
+    },
+    {
+      "file": "prop_bench.png",
+      "type": "prop",
+      "category": "furniture_street",
+      "size": [
+        68,
+        50
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        34,
+        49
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Park bench: wooden slats, iron armrests and legs, snow on the backrest and seat."
+    },
+    {
+      "file": "prop_ice_patch.png",
+      "type": "prop",
+      "category": "ground_overlay",
+      "size": [
+        64,
+        34
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        33
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Irregular frozen puddle overlay (transparent outside) with cracks, glints and a frosty rim. Place on a ground tile."
+    },
+    {
+      "file": "prop_paper_note.png",
+      "type": "prop",
+      "category": "ground_overlay",
+      "size": [
+        20,
+        16
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        10,
+        15
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Small crumpled paper note with handwritten scribbles and a red mark; ground pickup."
+    },
+    {
+      "file": "prop_pallet.png",
+      "type": "prop",
+      "category": "clutter",
+      "size": [
+        64,
+        40
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        39
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Wooden pallet with gapped/one broken slat, nails and snow; low, non-blocking."
+    },
+    {
+      "file": "sign_pharmacy.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Standing shop sign: white roundel with green medical cross and Chinese lettering '回春药房' (huichun pharmacy, 'spring returns pharmacy'). Dark green board, worn pale frame, snow cap, icicles, two posts on concrete footings. 2x1 footprint; posts block movement, board is overhead. 100x60, bottom-centre anchor. Chinese text rasterised from the bundled Ark Pixel 12px zh_hans font; the '药' glyph is hand-pixelled because the font build lacks U+836F."
+    },
+    {
+      "file": "sign_bakery.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Standing shop sign: rye loaf with scoring slashes, wheat stalk and Chinese lettering '旧面包店' (old bakery). Warm brown board, worn wooden frame, snow cap, icicles, wooden posts on concrete footings. 2x1 footprint; posts block movement, board is overhead. 100x60, bottom-centre anchor; Chinese text from the bundled Ark Pixel 12px zh_hans font."
+    },
+    {
+      "file": "sign_repair.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Standing shop sign: steel gear with amber wrench and Chinese lettering '老郑修理铺' (Lao Zheng repair shop). Slate steel board, hazard-stripe strip, worn metal frame, snow cap, icicles, metal posts on concrete footings. 2x1 footprint; posts block movement, board is overhead. 100x60, bottom-centre anchor; Chinese text from the bundled Ark Pixel 12px zh_hans font."
+    },
+    {
+      "file": "sign_residential.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Standing blue-enamel plate: pale apartment block icon and Chinese lettering '铁路家属楼' (railway workers' housing block). Deep blue enamel panel, white border, chipped enamel corners, snow cap, icicles, metal posts on concrete footings. 2x1 footprint; posts block movement, board is overhead. 100x60, bottom-centre anchor; Chinese text from the bundled Ark Pixel 12px zh_hans font."
+    },
+    {
+      "file": "sign_bus.png",
+      "type": "prop",
+      "category": "sign",
+      "size": [
+        100,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        50,
+        59
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Standing bus-stop sign: city-bus front icon, Chinese lettering '灰港公交' (Grey Harbour buses) and an amber route plate '7'. Dark teal panel, amber frame, snow cap, icicles, metal posts on concrete footings. 2x1 footprint; posts block movement, board is overhead. 100x60, bottom-centre anchor; Chinese text from the bundled Ark Pixel 12px zh_hans font."
+    },
+    {
+      "file": "prop_roof_vent.png",
+      "type": "prop",
+      "category": "roof_prop",
+      "size": [
+        64,
+        40
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        39
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Rooftop mushroom vent: steel base plate with bolts, riveted stack, snow-capped mushroom hood, rust streaks and icicle drips. 64x40, bottom-centre anchor; rooftop decoration (place on a roof tile)."
+    },
+    {
+      "file": "prop_roof_chimney.png",
+      "type": "prop",
+      "category": "roof_prop",
+      "size": [
+        48,
+        80
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        24,
+        79
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Brick chimney stack with a concrete cap, heavy snow cap, soot, snow drift at the foot and icicles. 48x80, bottom-centre anchor; rooftop prop."
+    },
+    {
+      "file": "prop_roof_ac.png",
+      "type": "prop",
+      "category": "roof_prop",
+      "size": [
+        64,
+        44
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        43
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Rooftop air-conditioning condenser: off-white enamel casing, louvred vents, top fan grille, rivets, service label, rust and snow on the casing. 64x44, bottom-centre anchor; rooftop prop."
+    },
+    {
+      "file": "prop_roof_watertank.png",
+      "type": "prop",
+      "category": "roof_prop",
+      "size": [
+        72,
+        96
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        36,
+        95
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Rooftop wooden water tank: staved tank with steel hoops, snow-covered conical roof, plank platform on four braced legs, icicles and snow. 72x96, bottom-centre anchor; rooftop prop."
+    },
+    {
+      "file": "prop_skylight.png",
+      "type": "prop",
+      "category": "roof_prop",
+      "size": [
+        64,
+        32
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        31
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Flush rooftop skylight: metal-framed glass panes with mullions, cold diagonal reflections, a faint warm interior glimmer, snow piled on the far edge. 64x32, bottom-centre anchor; non-blocking roof fixture / roof overlay."
+    },
+    {
+      "file": "prop_awning_green.png",
+      "type": "prop",
+      "category": "storefront",
+      "size": [
+        80,
+        52
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        40,
+        51
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Dark green / cream striped market awning with scalloped valance, metal posts and brackets, snow ridge and icicles. 80x52, bottom-centre anchor; overhead canopy, intended non-blocking between the posts."
+    },
+    {
+      "file": "prop_fire_flame_0.png",
+      "type": "prop_fx_frame",
+      "category": "fire_animation",
+      "size": [
+        32,
+        40
+      ],
+      "frame_index": 0,
+      "animation": {
+        "name": "fire_flame",
+        "frames": [
+          "prop_fire_flame_0.png",
+          "prop_fire_flame_1.png",
+          "prop_fire_flame_2.png",
+          "prop_fire_flame_3.png"
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        16,
+        39
+      ],
+      "transparent_background": true,
+      "notes": "Transparent animated flame overlay for prop_fire_barrel.png; place frame bottom-center at (32, 60) in fire_barrel pixels."
+    },
+    {
+      "file": "prop_fire_flame_1.png",
+      "type": "prop_fx_frame",
+      "category": "fire_animation",
+      "size": [
+        32,
+        40
+      ],
+      "frame_index": 1,
+      "animation": {
+        "name": "fire_flame",
+        "frames": [
+          "prop_fire_flame_0.png",
+          "prop_fire_flame_1.png",
+          "prop_fire_flame_2.png",
+          "prop_fire_flame_3.png"
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        16,
+        39
+      ],
+      "transparent_background": true,
+      "notes": "Transparent animated flame overlay for prop_fire_barrel.png; place frame bottom-center at (32, 60) in fire_barrel pixels."
+    },
+    {
+      "file": "prop_fire_flame_2.png",
+      "type": "prop_fx_frame",
+      "category": "fire_animation",
+      "size": [
+        32,
+        40
+      ],
+      "frame_index": 2,
+      "animation": {
+        "name": "fire_flame",
+        "frames": [
+          "prop_fire_flame_0.png",
+          "prop_fire_flame_1.png",
+          "prop_fire_flame_2.png",
+          "prop_fire_flame_3.png"
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        16,
+        39
+      ],
+      "transparent_background": true,
+      "notes": "Transparent animated flame overlay for prop_fire_barrel.png; place frame bottom-center at (32, 60) in fire_barrel pixels."
+    },
+    {
+      "file": "prop_fire_flame_3.png",
+      "type": "prop_fx_frame",
+      "category": "fire_animation",
+      "size": [
+        32,
+        40
+      ],
+      "frame_index": 3,
+      "animation": {
+        "name": "fire_flame",
+        "frames": [
+          "prop_fire_flame_0.png",
+          "prop_fire_flame_1.png",
+          "prop_fire_flame_2.png",
+          "prop_fire_flame_3.png"
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        16,
+        39
+      ],
+      "transparent_background": true,
+      "notes": "Transparent animated flame overlay for prop_fire_barrel.png; place frame bottom-center at (32, 60) in fire_barrel pixels."
+    },
+    {
+      "file": "fx_selection_ring.png",
+      "type": "fx",
+      "category": "selection",
+      "size": [
+        64,
+        36
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "anchor": "center",
+      "alpha_mode": "binary (transparent centre)",
+      "transparent_background": true,
+      "notes": "Diamond selection outline matching one 64x32 tile footprint: amber core, dithered outer glow, fully transparent centre."
+    },
+    {
+      "file": "fx_glow.png",
+      "type": "fx",
+      "category": "light_glow",
+      "size": [
+        128,
+        128
+      ],
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "center",
+      "alpha_mode": "quantised semi-transparent radial glow (additive or alpha blend)",
+      "transparent_background": true,
+      "notes": "128x128 warm radial glow for additive/alpha blending (fire/street-lamp light pool). Uses quantised alpha; only FX may be semi-transparent."
+    },
+    {
+      "file": "fx_snowflake.png",
+      "type": "fx",
+      "category": "particle",
+      "size": [
+        4,
+        4
+      ],
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "center",
+      "alpha_mode": "binary",
+      "transparent_background": true,
+      "notes": "4x4 white pixel snowflake particle."
+    },
+    {
+      "file": "fx_smoke_puff.png",
+      "type": "fx",
+      "category": "particle",
+      "size": [
+        32,
+        32
+      ],
+      "footprint_tiles": [
+        0,
+        0
+      ],
+      "blocking": false,
+      "anchor": "center",
+      "alpha_mode": "dithered semi-transparent edges",
+      "transparent_background": true,
+      "notes": "32x32 soft pixel smoke/steam puff with dithered semi-transparent edges."
+    },
+    {
+      "file": "hero_sheet.png",
+      "character": "hero",
+      "display_name": "The ex-guard (masked protagonist)",
+      "size": [
+        512,
+        640
+      ],
+      "cell": [
+        64,
+        80
+      ],
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      },
+      "row_order": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": {
+        "walk": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "idle": [
+          6
+        ],
+        "work": [
+          7
+        ]
+      },
+      "animations": {
+        "walk_S": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 10,
+          "loop": true
+        },
+        "idle_S": {
+          "frames": [
+            6
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        "work_S": {
+          "frames": [
+            7
+          ],
+          "fps": 6,
+          "loop": false
+        },
+        "note": "Columns 0..5 are the 6-frame walk cycle; the same column indices apply to every row (direction). Column 7 is an overhead fire-axe wind-up / work pose."
+      },
+      "anchor": "Feet baseline at y=75 (image px) and x=32 in each 64x80 cell; pivot = bottom-centre (0.5, 0.0)+feet offset. Ground shadow is baked just above the cell bottom.",
+      "style": "192 cm broad ex-guard in a worn long olive-green army coat, cracked white clown mask (dark eye holes, red nose, red grin), heavy boots, army backpack with bedroll, red fire axe with steel edge. 1px dark outline, palette-only colours, no anti-aliasing.",
+      "frames_show": {
+        "walk": 6,
+        "idle": 1,
+        "work": 1,
+        "directions": 8
+      },
+      "type": "character_sheet",
+      "transparent_background": true,
+      "blocking": true,
+      "row_directions": {
+        "0": "S",
+        "1": "SW",
+        "2": "W",
+        "3": "NW",
+        "4": "N",
+        "5": "NE",
+        "6": "E",
+        "7": "SE"
+      },
+      "row_direction_notes": {
+        "0": "facing down-screen (toward camera)",
+        "1": "facing down-left",
+        "2": "facing screen-left",
+        "3": "facing up-left",
+        "4": "facing up-screen (away from camera)",
+        "5": "facing up-right",
+        "6": "facing screen-right",
+        "7": "facing down-right"
+      }
+    },
+    {
+      "file": "laozhou_sheet.png",
+      "character": "laozhou",
+      "display_name": "Lao Zhou (scrapyard dealer)",
+      "size": [
+        512,
+        640
+      ],
+      "cell": [
+        64,
+        80
+      ],
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      },
+      "row_order": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": {
+        "walk": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "idle": [
+          6
+        ],
+        "work": [
+          7
+        ]
+      },
+      "animations": {
+        "walk_S": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 10,
+          "loop": true
+        },
+        "idle_S": {
+          "frames": [
+            6
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        "work_S": {
+          "frames": [
+            7
+          ],
+          "fps": 6,
+          "loop": false
+        },
+        "note": "Same column layout as hero_sheet. Column 7 = crouched, sorting a scrap item in both hands."
+      },
+      "anchor": "Feet baseline at y=75 (image px) and x=32 in each 64x80 cell; pivot = bottom-centre (0.5, 0.0)+feet offset.",
+      "style": "Stout old scrapyard dealer: heavy blue-grey patched padded coat, flat cap, grey beard and eyepatch, red scarf (tail hangs in front), burlap sack on his back, short metal hook tool in the right hand.",
+      "frames_show": {
+        "walk": 6,
+        "idle": 1,
+        "work": 1,
+        "directions": 8
+      },
+      "type": "character_sheet",
+      "transparent_background": true,
+      "blocking": true,
+      "row_directions": {
+        "0": "S",
+        "1": "SW",
+        "2": "W",
+        "3": "NW",
+        "4": "N",
+        "5": "NE",
+        "6": "E",
+        "7": "SE"
+      },
+      "row_direction_notes": {
+        "0": "facing down-screen (toward camera)",
+        "1": "facing down-left",
+        "2": "facing screen-left",
+        "3": "facing up-left",
+        "4": "facing up-screen (away from camera)",
+        "5": "facing up-right",
+        "6": "facing screen-right",
+        "7": "facing down-right"
+      }
+    },
+    {
+      "file": "dog_sheet.png",
+      "character": "dog",
+      "display_name": "Stray dog",
+      "size": [
+        384,
+        320
+      ],
+      "cell": [
+        48,
+        40
+      ],
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      },
+      "row_order": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": {
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "idle": [
+          4
+        ],
+        "alert": [
+          5
+        ],
+        "extra_idle_wag": [
+          6
+        ],
+        "extra_alert_bark": [
+          7
+        ]
+      },
+      "animations": {
+        "walk_S": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 9,
+          "loop": true
+        },
+        "idle_S": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        "alert_S": {
+          "frames": [
+            5
+          ],
+          "fps": 1,
+          "loop": true
+        },
+        "idle_wag_S": {
+          "frames": [
+            6
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "alert_bark_S": {
+          "frames": [
+            7
+          ],
+          "fps": 6,
+          "loop": false
+        },
+        "note": "Brief asked for 8x8 cells; cols 0..3 walk, 4 idle, 5 alert. Cols 6 and 7 are extra optional frames (tail-wag idle, bark) and may be ignored."
+      },
+      "anchor": "Paws baseline at y=37 (image px), centred at x=24 in each 48x40 cell; feet at the bottom centre of the cell.",
+      "style": "Scruffy grey-brown stray dog with a tattered grey saddle, pale paws/muzzle, upright ears, red scarf/collar with a hanging end and small brass tag.",
+      "frames_show": {
+        "walk": 4,
+        "idle": 1,
+        "alert": 1,
+        "extra": 2,
+        "directions": 8
+      },
+      "type": "character_sheet",
+      "transparent_background": true,
+      "blocking": true,
+      "row_directions": {
+        "0": "S",
+        "1": "SW",
+        "2": "W",
+        "3": "NW",
+        "4": "N",
+        "5": "NE",
+        "6": "E",
+        "7": "SE"
+      },
+      "row_direction_notes": {
+        "0": "facing down-screen (toward camera)",
+        "1": "facing down-left",
+        "2": "facing screen-left",
+        "3": "facing up-left",
+        "4": "facing up-screen (away from camera)",
+        "5": "facing up-right",
+        "6": "facing screen-right",
+        "7": "facing down-right"
+      }
+    }
+  ],
+  "external_files": [
+    {
+      "file": "tile_bg_snowfield.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    }
+  ]
+}

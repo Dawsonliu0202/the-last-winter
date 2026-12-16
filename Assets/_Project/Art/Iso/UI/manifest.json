@@ -1,0 +1,2221 @@
+{
+  "kit": "Grayport Wanderer's Ledger — Iso UI Kit (灰港流浪手记)",
+  "version": "1.0.0",
+  "generatedBy": "Tools/ArtGen/IsoUi/build_all.py",
+  "logicalCanvas": {
+    "width": 960,
+    "height": 540
+  },
+  "palette": {
+    "ink_black": "#10161d",
+    "steel_0": "#1b2732",
+    "steel_1": "#2c3c49",
+    "steel_2": "#4a5c67",
+    "steel_3": "#7d8c95",
+    "snow": "#dbe5e8",
+    "paper_0": "#d7c8a8",
+    "paper_1": "#b9a684",
+    "paper_2": "#8f7d5e",
+    "ink": "#241f18",
+    "amber": "#e08a2e",
+    "amber_hi": "#ffbb5c",
+    "fire": "#ffe7a0",
+    "red": "#b23d2b",
+    "green": "#536b50"
+  },
+  "borderOrder": [
+    "left",
+    "bottom",
+    "right",
+    "top"
+  ],
+  "assets": [
+    {
+      "key": "ui_panel_dark",
+      "path": "ui_panel_dark.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 64,
+      "height": 64,
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "nineSlice": true,
+      "border": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Dark steel/leather plate. Border 16 px. Centre grain is periodic 16px, so centre may be stretched or tiled. Content padding: 16px; safe text area starts ~14px from each edge. Amber corner plates + rivets, 2 px amber stitches at 9 px inset.",
+      "tileableCenter": true,
+      "centerPeriod": 16
+    },
+    {
+      "key": "ui_panel_paper",
+      "path": "ui_panel_paper.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 64,
+      "height": 64,
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "nineSlice": true,
+      "border": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Aged ledger paper with deckled transparent edge, ink double rule, amber pins and red seal at top-right. Border 16 px. Keep content inside the ink rule (>=14px inset); paper grain centre is periodic 16px. Dark ink text (#241f18) is intended on this panel.",
+      "tileableCenter": true,
+      "centerPeriod": 16
+    },
+    {
+      "key": "ui_panel_inset",
+      "path": "ui_panel_inset.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": true,
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Recessed dark well for lists/grids. Border 8 px. Centre grain period 8.",
+      "tileableCenter": true,
+      "centerPeriod": 8
+    },
+    {
+      "key": "ui_tooltip",
+      "path": "ui_tooltip.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": true,
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Dark tooltip card with amber corner pins and a fire stitch. Border 8 px. Content area starts 6 px in.",
+      "tileableCenter": true,
+      "centerPeriod": 8
+    },
+    {
+      "key": "ui_keycap",
+      "path": "ui_keycap.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 24,
+      "height": 24,
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "nineSlice": true,
+      "border": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Raised keyboard keycap, border 6 px. Leave the top face clean for a glyph (24x24, glyph fit ~12px). Centre is clean/periodic 6px.",
+      "tileableCenter": true,
+      "centerPeriod": 6
+    },
+    {
+      "key": "ui_hud_plate",
+      "path": "ui_hud_plate.png",
+      "category": "frame",
+      "type": "9slice",
+      "width": 32,
+      "height": 16,
+      "dimensions": {
+        "width": 32,
+        "height": 16
+      },
+      "nineSlice": true,
+      "border": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Subtle semi-transparent HUD strip (face alpha ~205/255). Border 6 px; centre grain period 8.",
+      "tileableCenter": true,
+      "centerPeriod": 8
+    },
+    {
+      "key": "ui_bar_track",
+      "path": "ui_bar_track.png",
+      "category": "bar",
+      "type": "9slice",
+      "width": 32,
+      "height": 12,
+      "dimensions": {
+        "width": 32,
+        "height": 12
+      },
+      "nineSlice": true,
+      "border": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Recessed stat-bar trough. Border 4 px. Put ui_bar_fill inside with 3px inner padding.",
+      "tileableCenter": true,
+      "centerPeriod": 4
+    },
+    {
+      "key": "ui_bar_fill",
+      "path": "ui_bar_fill.png",
+      "category": "bar",
+      "type": "sprite",
+      "width": 32,
+      "height": 8,
+      "dimensions": {
+        "width": 32,
+        "height": 8
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x8 neutral white/grey fill; multiply/tint at runtime (Unity Image.color). Optional slice border [2,2,2,2] if you need to stretch horizontally without scaling the glint pattern."
+    },
+    {
+      "key": "ui_divider",
+      "path": "ui_divider.png",
+      "category": "ornament",
+      "type": "sprite",
+      "width": 64,
+      "height": 8,
+      "dimensions": {
+        "width": 64,
+        "height": 8
+      },
+      "nineSlice": true,
+      "border": [
+        16,
+        0,
+        16,
+        0
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "64x8 ornamental rule with amber quarter pips and a central lamp diamond. Horizontal 9-slice border [16,0,16,0] or draw as Simple centred. Transparent background."
+    },
+    {
+      "key": "ui_corner_ornament",
+      "path": "ui_corner_ornament.png",
+      "category": "ornament",
+      "type": "sprite",
+      "width": 16,
+      "height": 16,
+      "dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "16x16 steel L-bracket with amber rivet; overlay on panel corners (flip for the other corners)."
+    },
+    {
+      "key": "ui_button_idle",
+      "path": "ui_button_idle.png",
+      "category": "button",
+      "type": "9slice",
+      "width": 64,
+      "height": 40,
+      "dimensions": {
+        "width": 64,
+        "height": 40
+      },
+      "nineSlice": true,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Chunky steel-and-leather button, idle. Border 12 px. Label area: keep 10px from edges. Centre grain period 8 in x.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "button"
+    },
+    {
+      "key": "ui_button_hover",
+      "path": "ui_button_hover.png",
+      "category": "button",
+      "type": "9slice",
+      "width": 64,
+      "height": 40,
+      "dimensions": {
+        "width": 64,
+        "height": 40
+      },
+      "nineSlice": true,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Button hover: amber-lit bevel, fire stitches, warm face dither. Border 12 px.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "button"
+    },
+    {
+      "key": "ui_button_pressed",
+      "path": "ui_button_pressed.png",
+      "category": "button",
+      "type": "9slice",
+      "width": 64,
+      "height": 40,
+      "dimensions": {
+        "width": 64,
+        "height": 40
+      },
+      "nineSlice": true,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Button pressed: inset bevel (dark top/left, lit bottom/right), rivets shifted 1px down-right. Optionally shift the label 1px down for extra feedback. Border 12 px.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "button"
+    },
+    {
+      "key": "ui_button_disabled",
+      "path": "ui_button_disabled.png",
+      "category": "button",
+      "type": "9slice",
+      "width": 64,
+      "height": 40,
+      "dimensions": {
+        "width": 64,
+        "height": 40
+      },
+      "nineSlice": true,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Button disabled: greyed bevel/steel rivets, muted steel stitches, baked alpha ~0.63. Do not tint further. Border 12 px.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "button"
+    },
+    {
+      "key": "ui_tab_idle",
+      "path": "ui_tab_idle.png",
+      "category": "tab",
+      "type": "9slice",
+      "width": 56,
+      "height": 32,
+      "dimensions": {
+        "width": 56,
+        "height": 32
+      },
+      "nineSlice": true,
+      "border": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Inactive tab: dark steel face, steel rivets, muted amber stitches, open bottom edge that merges with the plate below. Border 10 px.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "tab"
+    },
+    {
+      "key": "ui_tab_active",
+      "path": "ui_tab_active.png",
+      "category": "tab",
+      "type": "9slice",
+      "width": 56,
+      "height": 32,
+      "dimensions": {
+        "width": 56,
+        "height": 32
+      },
+      "nineSlice": true,
+      "border": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "borderOrder": [
+        "left",
+        "bottom",
+        "right",
+        "top"
+      ],
+      "notes": "Active tab: amber-lit top edge, fire stitches, warm dither, amber rivets, glowing bottom lip. Border 10 px.",
+      "tileableCenter": true,
+      "centerPeriod": 8,
+      "stateGroup": "tab"
+    },
+    {
+      "key": "ui_slot_idle",
+      "path": "ui_slot_idle.png",
+      "category": "slot",
+      "type": "sprite",
+      "width": 48,
+      "height": 48,
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "48x48 inventory/container cell, fixed size (no 9-slice). Draw the 32x32 item icon centred; stack count bottom-right in snow/ink-outlined text."
+    },
+    {
+      "key": "ui_slot_hover",
+      "path": "ui_slot_hover.png",
+      "category": "slot",
+      "type": "sprite",
+      "width": 48,
+      "height": 48,
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "Hover cell: lighter rim, warm top-left lamp dither, small amber corner ticks, amber rivets."
+    },
+    {
+      "key": "ui_slot_selected",
+      "path": "ui_slot_selected.png",
+      "category": "slot",
+      "type": "sprite",
+      "width": 48,
+      "height": 48,
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "Selected cell: amber frame rings, 7px fire corner brackets, mid-edge pips. Reads clearly at 1x."
+    },
+    {
+      "key": "cursor_arrow",
+      "path": "cursor_arrow.png",
+      "category": "cursor",
+      "type": "cursor",
+      "width": 16,
+      "height": 16,
+      "dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "16x16 pointer cursor, transparent background, 1px INK0 outline. Hotspot: top-left (0,0) per spec; the visible tip pixel is at (1,1), so (1,1) is the precise alternative. Import as Cursor (Cursor Mode Force Software).",
+      "hotspot": [
+        0,
+        0
+      ],
+      "hotspotNote": "top-left"
+    },
+    {
+      "key": "cursor_hand",
+      "path": "cursor_hand.png",
+      "category": "cursor",
+      "type": "cursor",
+      "width": 16,
+      "height": 16,
+      "dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "16x16 pointing-hand cursor, transparent background, 1px INK0 outline. Hotspot: top-left (0,0); the fingertip pixel is at (6,2) if a precise hotspot is preferred. Import as Cursor (Force Software).",
+      "hotspot": [
+        0,
+        0
+      ],
+      "hotspotNote": "top-left"
+    },
+    {
+      "key": "icon_health",
+      "path": "icon_health.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: health — stitched red heart + snow medic cross. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_hunger",
+      "path": "icon_hunger.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: hunger — steaming tin bowl of hot soup. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_cold",
+      "path": "icon_cold.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: cold — six-armed snow crystal with amber pin. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_temp",
+      "path": "icon_temp.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: temperature — mercury thermometer with amber column. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_sanity",
+      "path": "icon_sanity.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: sanity — open eye with amber iris and steel brow. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_stamina",
+      "path": "icon_stamina.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: stamina — amber lightning bolt. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_clock",
+      "path": "icon_clock.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: clock — pocket watch. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_weather_snow",
+      "path": "icon_weather_snow.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: weather — snow cloud. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_weather_rain",
+      "path": "icon_weather_rain.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: weather — rain cloud. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_location",
+      "path": "icon_location.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: location — red map pin. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_bag",
+      "path": "icon_bag.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: bag — leather field backpack. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_map",
+      "path": "icon_map.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: map — folded paper map with red X route. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_journal",
+      "path": "icon_journal.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: journal — leather field ledger with amber clasp. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_gear",
+      "path": "icon_gear.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: settings — steel cog with amber hub. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_axe",
+      "path": "icon_axe.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: axe — red fire axe. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_mask",
+      "path": "icon_mask.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: mask — cracked white clown mask. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_light",
+      "path": "icon_light.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: light — oil lantern. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_search",
+      "path": "icon_search.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: search — magnifier over a map scrap. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_fire",
+      "path": "icon_fire.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: fire — campfire. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_sleep",
+      "path": "icon_sleep.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: sleep — rising Zzz. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_door",
+      "path": "icon_door.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: door — ajar plank door with cold light. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_close",
+      "path": "icon_close.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: close — snow X. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_coin",
+      "path": "icon_coin.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: coin — brass cash coin. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_arrow_right",
+      "path": "icon_arrow_right.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: arrow right — amber chunky arrow. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_check",
+      "path": "icon_check.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: check — green field check. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_moon",
+      "path": "icon_moon.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 transparent HUD/function icon: moon — pale crescent with stars. Import as Sprite (Point), draw at 32x32 or integer multiple; may be tinted toward SNOW for disabled states."
+    },
+    {
+      "key": "icon_moodle_bg",
+      "path": "icon_moodle_bg.png",
+      "category": "hud_icon",
+      "type": "icon",
+      "width": 48,
+      "height": 48,
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "48x48 round, irregular riveted badge (no glyph) used behind a moodle stat icon or portrait; amber rivets at the diagonals, empty dark centre for overlaying a 32x32 icon at (8,8)."
+    },
+    {
+      "key": "ico_fuel_twig",
+      "path": "ico_fuel_twig.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'fuel_twig'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_fuel_stump_log",
+      "path": "ico_fuel_stump_log.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'fuel_stump_log'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_fuel_furniture_wood",
+      "path": "ico_fuel_furniture_wood.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'fuel_furniture_wood' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_fuel_cardboard",
+      "path": "ico_fuel_cardboard.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'fuel_cardboard'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_fuel_coal_cinder",
+      "path": "ico_fuel_coal_cinder.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'fuel_coal_cinder' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_newspaper",
+      "path": "ico_mat_newspaper.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_newspaper'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_wood_plank",
+      "path": "ico_mat_wood_plank.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_wood_plank'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_noodles_vinegar",
+      "path": "ico_food_noodles_vinegar.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_noodles_vinegar' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_convenience_ramen",
+      "path": "ico_food_convenience_ramen.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_convenience_ramen'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_bakery_bread",
+      "path": "ico_food_bakery_bread.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_bakery_bread'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_warm_bread",
+      "path": "ico_food_warm_bread.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_warm_bread'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_trash_leftovers",
+      "path": "ico_food_trash_leftovers.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_trash_leftovers' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_canned_spam",
+      "path": "ico_food_canned_spam.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_canned_spam'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_hot_spam",
+      "path": "ico_food_hot_spam.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_hot_spam'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_cheap_liquor",
+      "path": "ico_food_cheap_liquor.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_cheap_liquor'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_raw_noodles",
+      "path": "ico_food_raw_noodles.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_raw_noodles'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_vinegar",
+      "path": "ico_food_vinegar.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_vinegar' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_steamed_bun",
+      "path": "ico_food_steamed_bun.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_steamed_bun'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_hot_soup",
+      "path": "ico_food_hot_soup.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_hot_soup' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_roasted_sweet_potato",
+      "path": "ico_food_roasted_sweet_potato.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_roasted_sweet_potato' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_water",
+      "path": "ico_food_water.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_water'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_boiled_water",
+      "path": "ico_food_boiled_water.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_boiled_water'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_food_cigarette_butt",
+      "path": "ico_food_cigarette_butt.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'food_cigarette_butt' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_med_antipyretic",
+      "path": "ico_med_antipyretic.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'med_antipyretic' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_med_antidiarrheal",
+      "path": "ico_med_antidiarrheal.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'med_antidiarrheal' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_med_alcohol",
+      "path": "ico_med_alcohol.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'med_alcohol' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_med_gauze",
+      "path": "ico_med_gauze.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'med_gauze'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_med_vaseline",
+      "path": "ico_med_vaseline.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'med_vaseline'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_scrap_plastic_bottle",
+      "path": "ico_scrap_plastic_bottle.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'scrap_plastic_bottle'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_scrap_tin_can",
+      "path": "ico_scrap_tin_can.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'scrap_tin_can'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_scrap_iron",
+      "path": "ico_scrap_iron.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'scrap_iron'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_scrap_copper_wire",
+      "path": "ico_scrap_copper_wire.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'scrap_copper_wire'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_scrap_appliance",
+      "path": "ico_scrap_appliance.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'scrap_appliance' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_wire",
+      "path": "ico_mat_wire.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_wire'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_cloth",
+      "path": "ico_mat_cloth.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_cloth'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_plastic_sheet",
+      "path": "ico_mat_plastic_sheet.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_plastic_sheet' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_foam_pad",
+      "path": "ico_mat_foam_pad.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_foam_pad' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_nails",
+      "path": "ico_mat_nails.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_nails' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_sewing_kit",
+      "path": "ico_mat_sewing_kit.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_sewing_kit' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_cotton",
+      "path": "ico_mat_cotton.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_cotton' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_oil_barrel",
+      "path": "ico_mat_oil_barrel.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_oil_barrel' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_chimney_pipe",
+      "path": "ico_mat_chimney_pipe.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_chimney_pipe' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_iron_pot",
+      "path": "ico_mat_iron_pot.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_iron_pot' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_old_quilt",
+      "path": "ico_mat_old_quilt.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_old_quilt'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_whetstone",
+      "path": "ico_mat_whetstone.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_whetstone' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_lock",
+      "path": "ico_mat_lock.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_lock' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_mat_string",
+      "path": "ico_mat_string.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'mat_string' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_fire_axe",
+      "path": "ico_tool_fire_axe.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_fire_axe'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_lighter",
+      "path": "ico_tool_lighter.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_lighter'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_wire_hook",
+      "path": "ico_tool_wire_hook.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_wire_hook'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_oil_lamp",
+      "path": "ico_tool_oil_lamp.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_oil_lamp' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_flashlight",
+      "path": "ico_tool_flashlight.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_flashlight'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_tool_radio",
+      "path": "ico_tool_radio.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'tool_radio'. Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_quest_memory_bear",
+      "path": "ico_quest_memory_bear.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'quest_memory_bear' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_quest_memory_mask",
+      "path": "ico_quest_memory_mask.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'quest_memory_mask' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_quest_memory_axe",
+      "path": "ico_quest_memory_axe.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'quest_memory_axe' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_quest_memory_lawsuit",
+      "path": "ico_quest_memory_lawsuit.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'quest_memory_lawsuit' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "ico_quest_memory_wolf_note",
+      "path": "ico_quest_memory_wolf_note.png",
+      "category": "itemIcon",
+      "type": "itemIcon",
+      "width": 32,
+      "height": 32,
+      "dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "32x32 item icon for ConfigSource id 'quest_memory_wolf_note' (extra ConfigSource coverage). Draw at 32x32 (or 48/64 integer scale for detail panes); transparent background."
+    },
+    {
+      "key": "portrait_hero",
+      "path": "portrait_hero.png",
+      "category": "portrait",
+      "type": "portrait",
+      "width": 96,
+      "height": 96,
+      "dimensions": {
+        "width": 96,
+        "height": 96
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "96x96 chest-up portrait of the masked protagonist: worn green coat, cracked white clown mask (red nose/grin, blue tear), red fire axe over the shoulder, snow dust and a cold breath cloud on a cold-steel medallion backdrop. Bottom edge is flush (bust crop) for frame display."
+    },
+    {
+      "key": "portrait_laozhou",
+      "path": "portrait_laozhou.png",
+      "category": "portrait",
+      "type": "portrait",
+      "width": 96,
+      "height": 96,
+      "dimensions": {
+        "width": 96,
+        "height": 96
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "96x96 chest-up portrait of Lao Zhou, the old scrap dealer: tweed flat cap with brim, brick-red knit scarf with cream stripes, shearling collar, weathered face with grey brows and stubble, hand-rolled cigarette with ember + smoke. Bottom edge is flush (bust crop)."
+    },
+    {
+      "key": "logo_concrete_winter",
+      "path": "logo_concrete_winter.png",
+      "category": "logo",
+      "type": "logo",
+      "width": 480,
+      "height": 180,
+      "dimensions": {
+        "width": 480,
+        "height": 180
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "480x180 transparent title lockup: 水泥寒冬 in snow-capped worn steel (ink outline + deep shadow), CONCRETE WINTER subtitle, worn red 灰港 seal, amber tagline 灰港四十五日 between amber diamonds, snowflakes at the corners. Designed to sit on the dark title screen; also legible on paper."
+    },
+    {
+      "key": "logo_mark",
+      "path": "logo_mark.png",
+      "category": "logo",
+      "type": "logo",
+      "width": 64,
+      "height": 64,
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "64x64 emblem: worn steel medallion with amber rivets, cracked white clown mask, red fire axe over the shoulder and snowflakes. Use for the window/taskbar icon, loading badge or title-screen corner."
+    },
+    {
+      "key": "ui_map_paper",
+      "path": "ui_map_paper.png",
+      "category": "frame",
+      "type": "map",
+      "width": 640,
+      "height": 400,
+      "dimensions": {
+        "width": 640,
+        "height": 400
+      },
+      "nineSlice": false,
+      "border": null,
+      "notes": "640x400 aged field-map sheet, opaque paper with transparent deckled edge. Pre-drawn corner furniture: 灰港 cartouche (top-left), red 冬 seal (top-right), compass rose (bottom-right), scale bar (bottom-left) and a hand-ruled ink border (inset 14-22 px). Keep runtime map drawing inside x=120..540, y=76..344; fold creases cross that area at x=213/427 and y=200. The centre itself carries no drawn map content so game code can paint routes, icons and labels on top."
+    }
+  ],
+  "title": "灰港流浪手记 — Grayport Wanderer's Ledger — Iso UI Kit",
+  "task": "task-2: replace flat programmatic UGUI with an original pixel-art UI kit",
+  "sourceOfTruth": "Assets/_Project/Art/Iso/UI",
+  "generator": "Tools/ArtGen/IsoUi/build_all.py (Python + Pillow; no Unity, no C# changes)",
+  "pixelPolicy": "1:1 pixel art. RGBA PNG. Hard pixel edges only - no anti-aliasing, no smooth gradients. Transparent background where appropriate. 1px #10161d ink outlines on icons/cursors. Semi-transparent pixels exist only in ui_button_disabled (faded state) and ui_hud_plate (subtle HUD strip).",
+  "derivedTints": "Derived material tints (leather, wood, skin, copper, cold water, patina) are mixes / neighbours of the 15 core colours and are defined in Tools/ArtGen/IsoUi/pixel_kit.py.",
+  "unityImport": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Single",
+    "pixelsPerUnit": 1,
+    "pixelsPerUnitNote": "The project's Iso importer (IsoArtImportSettings.cs) imports every UI sprite at 1 px = 1 unit; CanvasScaler reference resolution stays 960x540. A classic Canvas setup at 32/100 PPU also works - only the border and Point filter matter for 9-slicing.",
+    "filterMode": "Point (no filter)",
+    "compression": "None",
+    "generateMipMaps": false,
+    "sRGB": true,
+    "maxSize": 2048,
+    "borders": "Copy border [left,bottom,right,top] from manifest.json into Sprite Editor > Borders (L,B,R,T). Note ui_divider is anisotropic [16,0,16,0]; importers that only support a uniform border should either set X=16/Y=0/Z=16/W=0 or draw ui_divider as a Simple sprite (64px wide, compact).",
+    "canvasScaler": "Reference resolution 960x540. Use Constant Pixel Size or Scale With Screen Size (Match 0.5) with integer camera/UI scaling for pixel-perfect output.",
+    "meshType": "Full Rect (required for 9-slice stretch/tile without clipping)."
+  },
+  "usageNotes": {
+    "canvas": "Designed for the 960x540 logical UI canvas (16:9). Render sprites at integer scale for crisp pixels.",
+    "renderMode": "All PNGs are RGBA, hard-edged pixel art with no anti-aliasing. Import with Filter Mode = Point, Compression = None, Generate Mip Maps = off. Use Point sampling for UI and world sprites alike.",
+    "nineSlice": "'border' in this manifest is [left, bottom, right, top] in pixels and maps 1:1 to Unity's Sprite Editor Borders (L, B, R, T). All ornaments/rivets/stitches live inside the border; centres use periodic grain (period noted per asset) so they tile or stretch cleanly. On a UGUI Image use Type = Sliced (stretch) or Type = Tiled (repeating centre). ui_divider is the only anisotropic border: [16,0,16,0] (horizontal slicing only).",
+    "text": "Use the bundled ark-pixel 12px font at integer multiples (12 px / 24 px). Snow #dbe5e8 on dark steel, Ink #241f18 on paper, Fire #ffe7a0 for hover labels. A 1px ink shadow keeps labels legible over art.",
+    "buttons": "Swap idle/hover/pressed/disabled sprites. Optionally move the label 1px down when pressed. The disabled sprite already carries baked alpha (~0.63) - do not tint it again.",
+    "tabs": "Tabs have an open bottom edge (last 4 rows blend into the plate); place the tab bottom flush with the panel top edge. Active tab = amber-lit bindings + glowing seam.",
+    "slots": "Slots are fixed 48x48 cells (not 9-sliced). Draw the 32x32 item icon at (8,8); put the stack count bottom-right in Snow with a 1px ink outline. Selected is intentionally loud (amber rings + fire corner brackets) so it reads at 1x.",
+    "bars": "Draw ui_bar_track as a 9-slice (border 4) and ui_bar_fill inside with 4px left/right and 2px top/bottom padding. Tint ui_bar_fill through Image.color - its pixels are neutral grey/white with subtle shading.",
+    "hudIcons": "32x32 transparent icons with a 1px #10161d outline. Draw at native 32x32 or integer multiples. icon_moodle_bg is a 48x48 riveted badge with an empty dark centre for a 32x32 icon at (8,8).",
+    "itemIcons": "ico_<id>.png exists for every id in ConfigSource/items.json (58 total). The required vertical-slice set is listed in groups.requiredItemIds; the remaining ids are covered as extras.",
+    "portraits": "96x96 chest-up busts painted on a cold-steel medallion backdrop with transparent corners; the bottom edge is flush (bust crop). Frame them at 96x96 or larger integer scale.",
+    "logo": "logo_concrete_winter.png is a 480x180 transparent lockup for the dark title screen (also legible on paper). logo_mark.png is the 64x64 emblem badge (window/taskbar icon, loading mark).",
+    "map": "ui_map_paper.png is 640x400. Pre-drawn corner furniture: 灰港 cartouche (top-left), red 冬 seal (top-right), compass rose (bottom-right), scale bar and hand-ruled border with ticks. Keep runtime map drawing inside x=120..540, y=76..344; fold creases cross it at x=213/427 and y=200.",
+    "cursors": "cursor_arrow.png and cursor_hand.png are 16x16 RGBA with a full 1px ink outline. Hotspot is top-left (0,0) as requested; precise inner tip pixels are noted per asset. Import as Cursor with Cursor Mode = Force Software.",
+    "tinting": "ui_bar_fill and neutral steel icons may be tinted via Image.color for states. Do not tint the paper, red seal or amber stitch elements."
+  },
+  "migrationHints": {
+    "oldAssetDir": "Assets/Resources/Icons (old flat programmatic-style icons; left untouched)",
+    "newAssetDir": "Assets/_Project/Art/Iso/UI",
+    "oldNameToNewKey": {
+      "ui_health": "icon_health",
+      "ui_hunger": "icon_hunger",
+      "ui_temp": "icon_temp",
+      "ui_sanity": "icon_sanity",
+      "ui_cash": "icon_coin",
+      "ui_journal": "icon_journal",
+      "ui_bag": "icon_bag",
+      "ui_axe": "icon_axe",
+      "ui_light": "icon_light",
+      "ui_mask_on": "icon_mask",
+      "ui_mask_off": "icon_mask",
+      "ui_build": "icon_gear",
+      "ui_hero_portrait": "portrait_hero"
+    },
+    "note": "New item icons keep the old ico_<id>.png filenames, so item lookup can point at this folder directly. Old HUD ids above map onto new icon_* keys. No C# was modified by this art task."
+  },
+  "summary": {
+    "totalAssets": 111,
+    "byCategory": {
+      "frame": 7,
+      "bar": 2,
+      "ornament": 2,
+      "button": 4,
+      "tab": 2,
+      "slot": 3,
+      "cursor": 2,
+      "hud_icon": 27,
+      "itemIcon": 58,
+      "portrait": 2,
+      "logo": 2
+    },
+    "byType": {
+      "9slice": 13,
+      "sprite": 6,
+      "cursor": 2,
+      "icon": 27,
+      "itemIcon": 58,
+      "portrait": 2,
+      "logo": 2,
+      "map": 1
+    },
+    "nineSliceCount": 14,
+    "hudIconCount": 27,
+    "itemIconCount": 58,
+    "portraitCount": 2,
+    "cursorCount": 2,
+    "requiredItemCount": 29,
+    "extraItemCount": 29
+  },
+  "groups": {
+    "nineSlice": [
+      "ui_panel_dark",
+      "ui_panel_paper",
+      "ui_panel_inset",
+      "ui_tooltip",
+      "ui_keycap",
+      "ui_hud_plate",
+      "ui_bar_track",
+      "ui_divider",
+      "ui_button_idle",
+      "ui_button_hover",
+      "ui_button_pressed",
+      "ui_button_disabled",
+      "ui_tab_idle",
+      "ui_tab_active"
+    ],
+    "frames": [
+      "ui_panel_dark",
+      "ui_panel_paper",
+      "ui_panel_inset",
+      "ui_tooltip",
+      "ui_keycap",
+      "ui_hud_plate",
+      "ui_map_paper"
+    ],
+    "buttons": [
+      "ui_button_idle",
+      "ui_button_hover",
+      "ui_button_pressed",
+      "ui_button_disabled"
+    ],
+    "tabs": [
+      "ui_tab_idle",
+      "ui_tab_active"
+    ],
+    "slots": [
+      "ui_slot_idle",
+      "ui_slot_hover",
+      "ui_slot_selected"
+    ],
+    "bars": [
+      "ui_bar_track",
+      "ui_bar_fill"
+    ],
+    "ornaments": [
+      "ui_divider",
+      "ui_corner_ornament"
+    ],
+    "hudIcons": [
+      "icon_health",
+      "icon_hunger",
+      "icon_cold",
+      "icon_temp",
+      "icon_sanity",
+      "icon_stamina",
+      "icon_clock",
+      "icon_weather_snow",
+      "icon_weather_rain",
+      "icon_location",
+      "icon_bag",
+      "icon_map",
+      "icon_journal",
+      "icon_gear",
+      "icon_axe",
+      "icon_mask",
+      "icon_light",
+      "icon_search",
+      "icon_fire",
+      "icon_sleep",
+      "icon_door",
+      "icon_close",
+      "icon_coin",
+      "icon_arrow_right",
+      "icon_check",
+      "icon_moon",
+      "icon_moodle_bg"
+    ],
+    "itemIcons": [
+      "ico_fuel_twig",
+      "ico_fuel_stump_log",
+      "ico_fuel_furniture_wood",
+      "ico_fuel_cardboard",
+      "ico_fuel_coal_cinder",
+      "ico_mat_newspaper",
+      "ico_mat_wood_plank",
+      "ico_food_noodles_vinegar",
+      "ico_food_convenience_ramen",
+      "ico_food_bakery_bread",
+      "ico_food_warm_bread",
+      "ico_food_trash_leftovers",
+      "ico_food_canned_spam",
+      "ico_food_hot_spam",
+      "ico_food_cheap_liquor",
+      "ico_food_raw_noodles",
+      "ico_food_vinegar",
+      "ico_food_steamed_bun",
+      "ico_food_hot_soup",
+      "ico_food_roasted_sweet_potato",
+      "ico_food_water",
+      "ico_food_boiled_water",
+      "ico_food_cigarette_butt",
+      "ico_med_antipyretic",
+      "ico_med_antidiarrheal",
+      "ico_med_alcohol",
+      "ico_med_gauze",
+      "ico_med_vaseline",
+      "ico_scrap_plastic_bottle",
+      "ico_scrap_tin_can",
+      "ico_scrap_iron",
+      "ico_scrap_copper_wire",
+      "ico_scrap_appliance",
+      "ico_mat_wire",
+      "ico_mat_cloth",
+      "ico_mat_plastic_sheet",
+      "ico_mat_foam_pad",
+      "ico_mat_nails",
+      "ico_mat_sewing_kit",
+      "ico_mat_cotton",
+      "ico_mat_oil_barrel",
+      "ico_mat_chimney_pipe",
+      "ico_mat_iron_pot",
+      "ico_mat_old_quilt",
+      "ico_mat_whetstone",
+      "ico_mat_lock",
+      "ico_mat_string",
+      "ico_tool_fire_axe",
+      "ico_tool_lighter",
+      "ico_tool_wire_hook",
+      "ico_tool_oil_lamp",
+      "ico_tool_flashlight",
+      "ico_tool_radio",
+      "ico_quest_memory_bear",
+      "ico_quest_memory_mask",
+      "ico_quest_memory_axe",
+      "ico_quest_memory_lawsuit",
+      "ico_quest_memory_wolf_note"
+    ],
+    "requiredItemIds": [
+      "fuel_twig",
+      "fuel_cardboard",
+      "fuel_stump_log",
+      "mat_newspaper",
+      "food_steamed_bun",
+      "food_water",
+      "food_bakery_bread",
+      "food_canned_spam",
+      "food_warm_bread",
+      "food_convenience_ramen",
+      "food_hot_spam",
+      "food_boiled_water",
+      "food_raw_noodles",
+      "food_cheap_liquor",
+      "tool_fire_axe",
+      "tool_lighter",
+      "tool_flashlight",
+      "tool_wire_hook",
+      "tool_radio",
+      "med_gauze",
+      "med_vaseline",
+      "mat_wire",
+      "mat_cloth",
+      "mat_wood_plank",
+      "scrap_plastic_bottle",
+      "scrap_tin_can",
+      "scrap_iron",
+      "scrap_copper_wire",
+      "mat_old_quilt"
+    ],
+    "extraItemIds": [
+      "fuel_furniture_wood",
+      "fuel_coal_cinder",
+      "food_noodles_vinegar",
+      "food_trash_leftovers",
+      "food_vinegar",
+      "food_hot_soup",
+      "food_roasted_sweet_potato",
+      "food_cigarette_butt",
+      "med_antipyretic",
+      "med_antidiarrheal",
+      "med_alcohol",
+      "scrap_appliance",
+      "mat_plastic_sheet",
+      "mat_foam_pad",
+      "mat_nails",
+      "mat_sewing_kit",
+      "mat_cotton",
+      "mat_oil_barrel",
+      "mat_chimney_pipe",
+      "mat_iron_pot",
+      "mat_whetstone",
+      "mat_lock",
+      "mat_string",
+      "tool_oil_lamp",
+      "quest_memory_bear",
+      "quest_memory_mask",
+      "quest_memory_axe",
+      "quest_memory_lawsuit",
+      "quest_memory_wolf_note"
+    ],
+    "portraits": [
+      "portrait_hero",
+      "portrait_laozhou"
+    ],
+    "logo": [
+      "logo_concrete_winter",
+      "logo_mark"
+    ],
+    "map": [
+      "ui_map_paper"
+    ],
+    "cursors": [
+      "cursor_arrow",
+      "cursor_hand"
+    ]
+  },
+  "qa": {
+    "contactSheet": "Tools/ArtGen/IsoUi/preview.png",
+    "extraSheets": [
+      "qa_icons.png",
+      "qa_items_dark.png",
+      "qa_items_paper.png",
+      "qa_portraits.png"
+    ],
+    "generatorScripts": [
+      "pixel_kit.py",
+      "gen_frames.py",
+      "gen_cursors.py",
+      "gen_icons.py",
+      "gen_items.py",
+      "gen_portraits.py",
+      "gen_logo_map.py",
+      "gen_preview.py",
+      "build_all.py"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+PNG files generated: 89
+Dimension / mode problems: none
+Non-FX sprites with accidental semi-transparent pixels: none
+Corner-transparency problems: none
+Tile diamond fill (1024 opaque px): all ok
+Wall block structure (cap + 72px faces): all ok
+Character sheet cell borders transparent: all ok
+Off-palette colours: none
+Unique RGB colours used across pack: 62 (palette defines 62)
+Tile readability (ground + store floors + roofs; snow-family share | mean adjacent luminance delta | % adjacent pairs with delta > 6):
+  tile_snow_a: snow 100.0% | adj-luma  5.46 | adj>6 14.3%
+  tile_snow_b: snow 100.0% | adj-luma  4.72 | adj>6 11.8%
+  tile_snow_c: snow 86.6% | adj-luma  9.01 | adj>6 18.7%
+  tile_snow_dirt: snow 77.4% | adj-luma 16.56 | adj>6 20.0%
+  tile_road_a: snow 21.3% | adj-luma 22.36 | adj>6 32.3%
+  tile_road_b: snow 25.0% | adj-luma 20.63 | adj>6 24.8%
+  tile_road_c: snow 22.1% | adj-luma 22.23 | adj>6 35.0%
+  tile_sidewalk_a: snow 11.6% | adj-luma 16.98 | adj>6 33.6%
+  tile_sidewalk_b: snow 17.4% | adj-luma 21.16 | adj>6 41.5%
+  tile_under_a: snow 15.6% | adj-luma 25.40 | adj>6 52.6%
+  tile_under_b: snow 18.9% | adj-luma 23.31 | adj>6 45.3%
+  tile_floor_store_a: snow  0.0% | adj-luma  6.35 | adj>6 26.0%
+  tile_floor_store_b: snow  1.0% | adj-luma  8.07 | adj>6 29.2%
+  tile_roof_store: snow 29.0% | adj-luma 13.58 | adj>6 23.2%
+  tile_roof_home: snow 32.6% | adj-luma 52.30 | adj>6 63.1%
+External PNGs in folder (not part of this pack): tile_bg_snowfield.png
+Preview written: preview.png (1800x8078)
+Manifest written: C:\03-WorkSpace\20161215_THE_LAST_WINTER\Assets\_Project\Art\Iso\World\manifest.json
+Manifest asset entries: 89

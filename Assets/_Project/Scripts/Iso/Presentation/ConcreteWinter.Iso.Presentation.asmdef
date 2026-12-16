@@ -1,0 +1,22 @@
+{
+  "name": "ConcreteWinter.Iso.Presentation",
+  "rootNamespace": "ConcreteWinter.Iso.Presentation",
+  "references": [
+    "ConcreteWinter.Iso.Core",
+    "ConcreteWinter.Core.Contracts",
+    "ConcreteWinter.Core.Data",
+    "ConcreteWinter.Core.Simulation",
+    "ConcreteWinter.Core.Persistence",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

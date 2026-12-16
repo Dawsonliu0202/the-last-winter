@@ -6,6 +6,7 @@
     "ConcreteWinter.Core.Data",
     "ConcreteWinter.Core.Simulation",
     "ConcreteWinter.Core.Persistence",
+    "ConcreteWinter.Iso.Core",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

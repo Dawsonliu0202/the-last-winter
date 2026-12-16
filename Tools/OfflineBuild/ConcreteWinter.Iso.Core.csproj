@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>ConcreteWinter.Iso.Core</RootNamespace>
+    <AssemblyName>ConcreteWinter.Iso.Core</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Assets\_Project\Scripts\Iso\Core\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ConcreteWinter.Core.Contracts.csproj" />
+    <ProjectReference Include="ConcreteWinter.Core.Data.csproj" />
+    <ProjectReference Include="ConcreteWinter.Core.Simulation.csproj" />
+  </ItemGroup>
+</Project>
