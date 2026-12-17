@@ -4,13 +4,16 @@
   "references": [
     "ConcreteWinter.Core.Contracts",
     "ConcreteWinter.Core.Data",
-    "ConcreteWinter.Core.Simulation"
+    "ConcreteWinter.Core.Simulation",
+    "ConcreteWinter.Core.Persistence"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
-  "overrideReferences": false,
-  "precompiledReferences": [],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
   "autoReferenced": true,
   "defineConstraints": [],
   "versionDefines": [],

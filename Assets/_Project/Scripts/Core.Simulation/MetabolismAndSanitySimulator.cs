@@ -25,7 +25,7 @@ namespace ConcreteWinter.Core.Simulation
             if (!survival.IsAlive) return;
 
             float carryKg = inventory.GetTotalWeightKg();
-            bool overweight = carryKg > inventory.BaseMaxCarryWeightKg;
+            bool overweight = carryKg > inventory.MaxCarryWeightKg;
             bool isSleeping = thermalState.IsSleeping;
 
             // 1. Hunger & Stamina (192cm/100kg high metabolism from docs/03 Section 3.1)
@@ -185,13 +185,13 @@ namespace ConcreteWinter.Core.Simulation
         public static float ComputeMoveSpeedMultiplier(PlayerSurvivalState survival, ThermalSnapshot thermal, InventorySystem inventory, WeatherSnapshot weather)
         {
             float mult = 1.0f;
-            if (inventory.GetTotalWeightKg() > inventory.BaseMaxCarryWeightKg) mult *= 0.70f;
+            if (inventory.GetTotalWeightKg() > inventory.MaxCarryWeightKg) mult *= 0.70f;
             if (thermal.Stage == HypothermiaStage.Chilled) mult *= 0.95f;
             else if (thermal.Stage == HypothermiaStage.HypothermiaI) mult *= 0.82f;
             else if (thermal.Stage >= HypothermiaStage.HypothermiaII) mult *= 0.65f;
             if (weather.StageId == WeatherStageId.ExtremeBlizzard && !thermal.IsIndoors) mult *= 0.85f;
             if (survival.IsCrouching) mult *= 0.55f;
-            else if (survival.IsRunning && survival.Stamina > 5f && thermal.Stage < HypothermiaStage.HypothermiaII && inventory.GetTotalWeightKg() <= inventory.BaseMaxCarryWeightKg)
+            else if (survival.IsRunning && survival.Stamina > 5f && thermal.Stage < HypothermiaStage.HypothermiaII && inventory.GetTotalWeightKg() <= inventory.MaxCarryWeightKg)
                 mult *= 1.38f;
             return mult;
         }

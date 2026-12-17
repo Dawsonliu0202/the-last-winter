@@ -86,6 +86,8 @@ namespace ConcreteWinter.Iso.Presentation
             _pathIndex = 0;
             _pendingEntity = null;
             _pendingAction = null;
+            _hovered = null;
+            _worldView?.SetHovered(null);
             _session?.UpdatePlayerPosition(x, y);
             ApplyTransform();
         }
@@ -270,13 +272,9 @@ namespace ConcreteWinter.Iso.Presentation
                     // Screen-space input mapped into isometric grid space. W is screen-up,
                     // D is screen-right, so WASD always matches what the player sees.
                     Vector2 grid = new Vector2((input.x - 2f * input.y) * 0.5f, (-input.x - 2f * input.y) * 0.5f).normalized;
-                    float speed = 3.25f;
-                    bool running = (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) &&
-                                   _session.Survival.Stamina > 5f &&
-                                   _session.Thermal.Current.Stage < HypothermiaStage.HypothermiaII;
-                    if (running) speed *= 1.35f;
-                    _session.Survival.IsRunning = running;
-
+                    bool wantsRun = (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && _session.CanRun;
+                    _session.Survival.IsRunning = wantsRun;
+                    float speed = 3.25f * _session.GetMoveSpeedMultiplier();
                     float step = speed * dt;
                     var world = _session.World;
                     float nx = _gridX + grid.x * step;
@@ -301,12 +299,9 @@ namespace ConcreteWinter.Iso.Presentation
                 Vector2 currentWorld = IsoMath.GridToWorld(_gridX, _gridY);
                 Vector2 to = targetWorld - currentWorld;
                 float dist = to.magnitude;
-                float speed = 3.25f;
-                bool running = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) &&
-                               _session.Survival.Stamina > 5f &&
-                               _session.Thermal.Current.Stage < HypothermiaStage.HypothermiaII;
-                if (running) speed *= 1.35f;
-                _session.Survival.IsRunning = running;
+                bool wantsRun = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && _session.CanRun;
+                _session.Survival.IsRunning = wantsRun;
+                float speed = 3.25f * _session.GetMoveSpeedMultiplier();
                 float stepWorld = speed * dt;
                 if (dist <= stepWorld || dist < 0.001f)
                 {
@@ -353,6 +348,7 @@ namespace ConcreteWinter.Iso.Presentation
             else
             {
                 _moving = false;
+                _session.Survival.IsRunning = false;
             }
 
             _session.Survival.IsMovingThisMinute = _moving;

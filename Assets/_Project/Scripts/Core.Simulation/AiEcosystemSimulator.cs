@@ -340,14 +340,17 @@ namespace ConcreteWinter.Core.Simulation
                 float offset = (float)Math.Sin(time.TotalMinutesElapsed * 0.25) * 4.0f;
                 guard.Position = new Vector2D(guard.HomePosition.X + offset, guard.HomePosition.Z);
 
+                bool beggingNear = survival.IsBegging && dist < 10f;
                 bool suspicious = (dist < 6.0f && player.IsWearingMask && survival.CurrentZone == ZoneId.CommercialStreet)
                                   || smokeActive
-                                  || sleepingInAtm;
+                                  || sleepingInAtm
+                                  || beggingNear;
                 if (suspicious && dist < 12f)
                 {
                     guard.GuardState = GuardState.Alert;
                     guard.AlertTimerMinutes = Math.Max(2f, 4f / aggroMult);
-                    guard.BarkLine = sleepingInAtm ? "ATM里不准过夜！" : "喂！戴面具的别鬼鬼祟祟！";
+                    guard.BarkLine = sleepingInAtm ? "ATM里不准过夜！"
+                        : (beggingNear ? "喂！这里不准长时间乞讨，赶紧走！" : "喂！戴面具的别鬼鬼祟祟！");
                     guard.BarkTimer = 4;
                     bus?.Publish(new AudioCueEvent(AudioCueId.GuardWhistle));
                 }

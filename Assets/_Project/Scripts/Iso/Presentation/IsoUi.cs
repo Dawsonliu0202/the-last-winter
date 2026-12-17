@@ -51,6 +51,7 @@ namespace ConcreteWinter.Iso.Presentation
         // HUD widgets
         private Text _hudDayTime;
         private Text _hudWeather;
+        private Text _hudVitals;
         private Text _hudLocation;
         private Text _hudObjective;
         private Text _hudPrompt;
@@ -231,16 +232,19 @@ namespace ConcreteWinter.Iso.Presentation
         {
             // Top-left time / weather / location plate.
             var topLeft = Img(_hudRoot, "TimePlate", "ui_hud_plate", sliced: true, raycast: false);
-            Place(topLeft.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -12f), new Vector2(276f, 64f));
+            Place(topLeft.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -12f), new Vector2(360f, 76f));
             var clk = Img(topLeft.transform, "ClockIcon", "icon_clock");
-            Place(clk.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -9f), new Vector2(20f, 20f));
-            _hudDayTime = Txt(topLeft.transform, "DayTime", "第 13 天 · 13:20", 24, Bone, TextAnchor.MiddleLeft, shadow: true);
-            Place(_hudDayTime.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(38f, -3f), new Vector2(244f, 30f));
+            Place(clk.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -8f), new Vector2(20f, 20f));
+            _hudDayTime = Txt(topLeft.transform, "DayTime", "第 1 天 · 06:30", 24, Bone, TextAnchor.MiddleLeft, shadow: true);
+            Place(_hudDayTime.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(38f, -2f), new Vector2(300f, 28f));
+
+            _hudVitals = Txt(topLeft.transform, "Vitals", "", 12, Amber, TextAnchor.MiddleLeft, shadow: true);
+            Place(_hudVitals.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -32f), new Vector2(336f, 18f));
 
             var tempIco = Img(topLeft.transform, "TempIcon", "icon_temp");
-            Place(tempIco.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 8f), new Vector2(18f, 18f));
+            Place(tempIco.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 6f), new Vector2(18f, 18f));
             _hudWeather = Txt(topLeft.transform, "Weather", "", 12, Muted, TextAnchor.MiddleLeft, shadow: true);
-            Place(_hudWeather.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(34f, 7f), new Vector2(234f, 20f));
+            Place(_hudWeather.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(34f, 5f), new Vector2(314f, 18f));
 
             // Objective strip on paper, top centre.
             var objectivePaper = Img(_hudRoot, "ObjectivePaper", "ui_panel_paper", sliced: true, raycast: false);
@@ -264,8 +268,8 @@ namespace ConcreteWinter.Iso.Presentation
             var moodleGo = new GameObject("Moodles", typeof(RectTransform));
             moodleGo.transform.SetParent(_hudRoot, false);
             _hudMoodleRoot = moodleGo.GetComponent<RectTransform>();
-            Place(_hudMoodleRoot, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -86f), new Vector2(200f, 148f));
-            for (int i = 0; i < 4; i++)
+            Place(_hudMoodleRoot, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -94f), new Vector2(200f, 220f));
+            for (int i = 0; i < 6; i++)
             {
                 var rowGo = new GameObject("Moodle_" + i, typeof(RectTransform));
                 rowGo.transform.SetParent(_hudMoodleRoot, false);
@@ -297,13 +301,13 @@ namespace ConcreteWinter.Iso.Presentation
             _hudControlHintsRoot = new GameObject("ControlHints", typeof(RectTransform), typeof(Image));
             _hudControlHintsRoot.transform.SetParent(_hudRoot, false);
             var hrt = _hudControlHintsRoot.GetComponent<RectTransform>();
-            Place(hrt, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 12f), new Vector2(470f, 46f));
+            Place(hrt, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 12f), new Vector2(760f, 46f));
             var himg = _hudControlHintsRoot.GetComponent<Image>();
             himg.sprite = _lib.Ui("ui_panel_inset");
             himg.type = Image.Type.Sliced;
             himg.raycastTarget = false;
             _hudControlHints = Txt(_hudControlHintsRoot.transform, "Text",
-                "WASD 移动 · 左键 点地/交互 · 右键 更多动作 · E 交互\nTab 行囊 · M 地图 · F 照明 · Esc 暂停",
+                "WASD 移动 · 左键 点地/交互 · 右键 更多 · E 交互 · Shift 跑 · C 蹲 · X 挥斧\nTab 行囊 · M 地图 · J 手记 · B 制作 · Q 面具 · F 照明 · G 乞讨 · Esc 暂停",
                 12, Muted, TextAnchor.MiddleLeft);
             Stretch(_hudControlHints.rectTransform);
             _hudControlHints.rectTransform.offsetMin = new Vector2(10f, 4f);
@@ -341,16 +345,21 @@ namespace ConcreteWinter.Iso.Presentation
             var stage = session.Configs.GetWeatherStageForDay(now.Day);
             string weatherName = stage != null ? stage.DisplayName : "寒冬";
             _hudWeather.text = $"{session.Weather.Current.AmbientTempC:F0}℃ · {weatherName} · {session.World.GetLocationName(session.PlayerGridX, session.PlayerGridY)}";
-            _hudObjective.text = session.GetObjectiveText();
 
-            // Moodles only appear when something is actually wrong.
-            var items = new List<(string icon, string text, Color color)>();
             var thermal = session.Thermal.Current;
             var survival = session.Survival;
+            _hudVitals.text = $"血{survival.Health:F0} 饥{survival.Hunger:F0} 温{thermal.BodyTempC:F1}℃ 志{survival.Sanity:F0} 力{survival.Stamina:F0} ¥{survival.CashYuan:F1}";
+            _hudVitals.color = thermal.BodyTempC < 35f || survival.Health < survival.EffectiveMaxHealth * 0.35f || survival.Hunger < 25f ? Red : Amber;
+            _hudObjective.text = session.GetObjectiveText();
+
+            // Moodles only appear when something is actually wrong; the most dangerous
+            // state is always near the top so the player can read the run without opening
+            // the inventory.
+            var items = new List<(string icon, string text, Color color)>();
             if (thermal.BodyTempC < 36.3f)
-                items.Add(("icon_cold", $"发冷 · 体温 {thermal.BodyTempC:F1}℃", thermal.BodyTempC < 35f ? Red : Amber));
+                items.Add(("icon_cold", $"{(thermal.Stage >= HypothermiaStage.HypothermiaI ? "失温" : "发冷")} · 体温 {thermal.BodyTempC:F1}℃", thermal.BodyTempC < 35f ? Red : Amber));
             if (thermal.CoatWetness > 0.55f)
-                items.Add(("icon_weather_rain", $"大衣湿透 · {thermal.CoatWetness * 100f:F0}%", Amber));
+                items.Add(("icon_weather_rain", $"大衣湿透 · {thermal.CoatWetness * 100f:F0}%", thermal.CoatWetness > 0.75f ? Red : Amber));
             if (survival.Hunger < 85f)
                 items.Add(("icon_hunger", $"饥饿 · {survival.Hunger:F0}", survival.Hunger < 35f ? Red : Amber));
             if (survival.Stamina < 32f)
@@ -359,11 +368,34 @@ namespace ConcreteWinter.Iso.Presentation
                 items.Add(("icon_health", $"受伤 · {survival.Health:F0}/{survival.EffectiveMaxHealth:F0}", Red));
             if (survival.Sanity < 40f)
                 items.Add(("icon_sanity", $"恍惚 · {survival.Sanity:F0}%", Amber));
+            for (int i = 0; i < survival.Illnesses.Count; i++)
+            {
+                var ill = survival.Illnesses[i];
+                string name = ill.Type switch
+                {
+                    IllnessType.Frostbite => "冻疮",
+                    IllnessType.Gastroenteritis => "急性肠胃炎",
+                    IllnessType.Laceration => "裂伤",
+                    IllnessType.Fever => "高烧",
+                    _ => "病痛"
+                };
+                items.Add(("icon_health", $"{name} · 需对症用药", Red));
+            }
+            if (session.IsOverweight)
+                items.Add(("icon_bag", $"超重 · {session.Inventory.GetTotalWeightKg():F1}/{session.Inventory.MaxCarryWeightKg:F0}kg", Red));
+            if (survival.IsIndoorsDarkness && !survival.LightActive)
+                items.Add(("icon_light", "黑暗 · 精神流失", Amber));
+            if (survival.LightActive)
+                items.Add(("icon_light", $"照明 {session.GetLightSourceName()} · {survival.LightFuelMinutes:F0}分", survival.LightFuelMinutes < 10f ? Red : Amber));
+            if (survival.IsBegging)
+                items.Add(("icon_sanity", $"乞讨中 · {survival.ContinuousBeggingMinutes}分", Amber));
+            if (thermal.IsWearingMask)
+                items.Add(("icon_mask", "面具：戴着", Muted));
 
             for (int i = 0; i < _moodleRows.Count; i++)
             {
                 var row = _moodleRows[i];
-                bool show = i < items.Count && i < 4;
+                bool show = i < items.Count && i < 6;
                 row.Root.SetActive(show);
                 if (!show) continue;
                 row.Icon.sprite = _lib.Ui(items[i].icon);
@@ -438,21 +470,23 @@ namespace ConcreteWinter.Iso.Presentation
             _handGlow = null;
             if (session == null) return;
 
-            // Stoves burn warm orange and are driven by their live lit state.
+            // Stoves, streetlamps and store signage emit dynamic warm light pools.
             foreach (var entity in session.World.Entities)
             {
-                if (entity.Stove == null) continue;
-                AddGlow(session, entity, null, 0.95f, 180f, new Color(1f, 0.61f, 0.28f, 1f), 0.7f);
+                if (entity.Removed) continue;
+                if (entity.Stove != null)
+                {
+                    AddGlow(session, entity, null, 0.95f, 180f, new Color(1f, 0.61f, 0.28f, 1f), 0.7f);
+                }
+                else if (entity.ArtKey == "prop_streetlamp")
+                {
+                    AddGlow(session, null, new Vector2(entity.X, entity.Y), 1.8f, 150f, new Color(1f, 0.72f, 0.40f, 1f), 0.36f);
+                }
+                else if (entity.Id == "store_sign")
+                {
+                    AddGlow(session, null, new Vector2(entity.X, entity.Y + 0.5f), 0.35f, 200f, new Color(1f, 0.70f, 0.36f, 1f), 0.45f);
+                }
             }
-
-            // Storefront spill and the four street lamps.
-            AddGlow(session, null, new Vector2(36f, 16.7f), 0.3f, 200f, new Color(1f, 0.70f, 0.36f, 1f), 0.45f);
-            AddGlow(session, null, new Vector2(32.5f, 17.0f), 0.4f, 150f, new Color(1f, 0.68f, 0.38f, 1f), 0.34f);
-            AddGlow(session, null, new Vector2(39.5f, 17.0f), 0.4f, 150f, new Color(1f, 0.68f, 0.38f, 1f), 0.34f);
-            AddGlow(session, null, new Vector2(13f, 17.2f), 1.8f, 150f, new Color(1f, 0.72f, 0.40f, 1f), 0.36f);
-            AddGlow(session, null, new Vector2(30.2f, 18f), 1.8f, 150f, new Color(1f, 0.72f, 0.40f, 1f), 0.36f);
-            AddGlow(session, null, new Vector2(25f, 22f), 1.8f, 150f, new Color(1f, 0.72f, 0.40f, 1f), 0.36f);
-            AddGlow(session, null, new Vector2(24f, 30f), 1.8f, 150f, new Color(1f, 0.72f, 0.40f, 1f), 0.36f);
 
             // The hand light is a small, always-available pool around the player.
             _handGlow = AddGlow(session, null, Vector2.zero, 0.7f, 260f, new Color(1f, 0.83f, 0.58f, 1f), 0.45f, handLight: true);
@@ -545,6 +579,9 @@ namespace ConcreteWinter.Iso.Presentation
             var area = session.World.GetAreaAt(session.PlayerGridX, session.PlayerGridY);
             bool sheltered = building != null || (area != null && area.IsUnderpass);
 
+            Vector3 camPos = cam.transform.position;
+            float cullX = cam.orthographicSize * cam.aspect + 10f;
+            float cullY = cam.orthographicSize + 10f;
             for (int i = 0; i < _glowSources.Count; i++)
             {
                 var src = _glowSources[i];
@@ -564,10 +601,16 @@ namespace ConcreteWinter.Iso.Presentation
                 }
                 else
                 {
-                    // Fixed world positions are authored in grid coordinates around the map.
                     world = IsoMath.GridToWorld(src.WorldPosition.x, src.WorldPosition.y) + new Vector2(0f, src.Height);
                     alpha = src.BaseAlpha * (0.12f + darkness * 0.95f);
                 }
+
+                if (alpha <= 0.005f || Mathf.Abs(world.x - camPos.x) > cullX || Mathf.Abs(world.y - camPos.y) > cullY)
+                {
+                    if (src.Image.gameObject.activeSelf) src.Image.gameObject.SetActive(false);
+                    continue;
+                }
+                if (!src.Image.gameObject.activeSelf) src.Image.gameObject.SetActive(true);
 
                 Vector2 screen = RectTransformUtility.WorldToScreenPoint(cam, new Vector3(world.x, world.y, 0f));
                 Vector2 local;
@@ -616,7 +659,9 @@ namespace ConcreteWinter.Iso.Presentation
         public void PushToast(string message, bool warning)
         {
             if (string.IsNullOrEmpty(message) || _toastRoot == null) return;
-            while (_toasts.Count >= MaxToasts)
+            bool overlay = _overlayRoot != null && _overlayRoot.gameObject.activeSelf;
+            int maxVisible = overlay ? 1 : MaxToasts;
+            while (_toasts.Count >= maxVisible)
             {
                 RemoveToast(_toasts[0]);
             }
@@ -626,10 +671,10 @@ namespace ConcreteWinter.Iso.Presentation
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
             rt.pivot = new Vector2(0.5f, 1f);
-            rt.sizeDelta = new Vector2(440f, 26f);
-            rt.anchoredPosition = new Vector2(0f, CurrentToastTop() - _toasts.Count * 28f);
+            rt.sizeDelta = new Vector2(460f, 24f);
+            rt.anchoredPosition = new Vector2(0f, CurrentToastTop() - _toasts.Count * 26f);
             var img = go.GetComponent<Image>();
-            img.sprite = _lib.Ui("ui_panel_dark");
+            img.sprite = _lib.Ui("ui_panel_inset");
             img.type = Image.Type.Sliced;
             img.raycastTarget = false;
             var text = Txt(go.transform, "Text", message, 12, warning ? new Color(1f, 0.72f, 0.62f, 1f) : Bone, TextAnchor.MiddleCenter);
@@ -649,19 +694,24 @@ namespace ConcreteWinter.Iso.Presentation
         private float CurrentToastTop()
         {
             // While playing, keep toasts beneath the paper objective strip; while a
-            // full-screen overlay is open, pin them above the panel's 72px top margin.
+            // full-screen overlay is open, keep a clean gap above the >=38px top border.
             bool overlay = _overlayRoot != null && _overlayRoot.gameObject.activeSelf;
             return overlay ? -6f : -50f;
         }
 
         private void RepositionToasts()
         {
+            bool overlay = _overlayRoot != null && _overlayRoot.gameObject.activeSelf;
+            if (overlay)
+            {
+                while (_toasts.Count > 1) RemoveToast(_toasts[0]);
+            }
             float top = CurrentToastTop();
             for (int i = 0; i < _toasts.Count; i++)
             {
                 if (_toasts[i].Root != null)
                 {
-                    _toasts[i].Root.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, top - i * 28f);
+                    _toasts[i].Root.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, top - i * 26f);
                 }
             }
         }

@@ -3,11 +3,63 @@ using System.Collections.Generic;
 
 namespace ConcreteWinter.Iso.Core
 {
-    /// <summary>Eight-direction A* over walkable tiles, with no diagonal corner cutting.</summary>
+    /// <summary>
+    /// Reusable, zero-GC scratch workspace for A* pathfinding across large sandbox grids
+    /// (e.g., 320x240 = 76,800 tiles). Generation stamps eliminate full-grid array clears.
+    /// </summary>
+    public sealed class IsoPathfinderWorkspace
+    {
+        private int _capacity;
+        private int _generation = 1;
+        internal float[] GScore = Array.Empty<float>();
+        internal int[] CameFrom = Array.Empty<int>();
+        internal int[] SeenStamp = Array.Empty<int>();
+        internal int[] ClosedStamp = Array.Empty<int>();
+        internal int[] GoalStamp = Array.Empty<int>();
+        internal readonly IsoPathfinder.MinHeap Open = new IsoPathfinder.MinHeap(256);
+
+        internal int BeginSearch(int cellCount)
+        {
+            if (cellCount > _capacity)
+            {
+                _capacity = cellCount;
+                GScore = new float[cellCount];
+                CameFrom = new int[cellCount];
+                SeenStamp = new int[cellCount];
+                ClosedStamp = new int[cellCount];
+                GoalStamp = new int[cellCount];
+                _generation = 1;
+            }
+
+            _generation++;
+            if (_generation >= int.MaxValue - 4)
+            {
+                Array.Clear(SeenStamp, 0, _capacity);
+                Array.Clear(ClosedStamp, 0, _capacity);
+                Array.Clear(GoalStamp, 0, _capacity);
+                _generation = 2;
+            }
+
+            Open.Clear();
+            return _generation;
+        }
+    }
+
+    /// <summary>
+    /// Eight-direction A* over walkable tiles with no diagonal corner cutting.
+    /// Uses generation-stamped reusable buffers and single-pass multi-goal search so
+    /// large sandbox worlds (320x240+) pathfind quickly without per-click GC spikes.
+    /// </summary>
     public static class IsoPathfinder
     {
+        public const int DefaultMaxExpandedNodes = 24576;
         private const float StraightCost = 1f;
         private const float DiagonalCost = 1.41421356f;
+
+        [ThreadStatic]
+        private static IsoPathfinderWorkspace _sharedWorkspace;
+
+        private static IsoPathfinderWorkspace Shared => _sharedWorkspace ?? (_sharedWorkspace = new IsoPathfinderWorkspace());
 
         private static readonly IsoCell[] Neighbours =
         {
@@ -17,71 +69,176 @@ namespace ConcreteWinter.Iso.Core
 
         public static List<IsoCell> FindPath(IsoWorld world, IsoCell start, IsoCell goal, bool includeStart = false)
         {
+            return FindPath(world, start, goal, includeStart, DefaultMaxExpandedNodes, Shared);
+        }
+
+        public static List<IsoCell> FindPath(
+            IsoWorld world,
+            IsoCell start,
+            IsoCell goal,
+            bool includeStart,
+            int maxExpandedNodes,
+            IsoPathfinderWorkspace workspace = null)
+        {
             if (world == null) throw new ArgumentNullException(nameof(world));
             if (!world.InBounds(start.X, start.Y) || !world.InBounds(goal.X, goal.Y)) return null;
             if (world.IsBlocked(goal)) return null;
-            if (start == goal) return new List<IsoCell>();
+            if (start == goal) return includeStart ? new List<IsoCell> { start } : new List<IsoCell>();
 
+            var ws = workspace ?? Shared;
             int width = world.Width;
             int count = width * world.Height;
-            var gScore = new float[count];
-            var fScore = new float[count];
-            var cameFrom = new int[count];
-            var closed = new bool[count];
-            for (int i = 0; i < count; i++)
-            {
-                gScore[i] = float.MaxValue;
-                fScore[i] = float.MaxValue;
-                cameFrom[i] = -1;
-            }
+            int gen = ws.BeginSearch(count);
 
             int startIndex = start.Y * width + start.X;
             int goalIndex = goal.Y * width + goal.X;
-            gScore[startIndex] = 0f;
-            fScore[startIndex] = Heuristic(start, goal);
 
-            var open = new MinHeap(count);
-            open.Push(startIndex, fScore[startIndex]);
+            ws.SeenStamp[startIndex] = gen;
+            ws.GScore[startIndex] = 0f;
+            ws.CameFrom[startIndex] = -1;
+            ws.Open.Push(startIndex, Heuristic(start, goal));
 
-            while (open.Count > 0)
+            int expanded = 0;
+            int budget = maxExpandedNodes > 0 ? maxExpandedNodes : DefaultMaxExpandedNodes;
+
+            while (ws.Open.Count > 0 && expanded < budget)
             {
-                int currentIndex = open.Pop();
-                if (closed[currentIndex]) continue;
+                int currentIndex = ws.Open.Pop();
+                if (ws.ClosedStamp[currentIndex] == gen) continue;
                 if (currentIndex == goalIndex)
                 {
-                    return Reconstruct(cameFrom, currentIndex, width, includeStart);
+                    return Reconstruct(ws.CameFrom, currentIndex, width, includeStart);
                 }
-                closed[currentIndex] = true;
 
-                var current = new IsoCell(currentIndex % width, currentIndex / width);
+                ws.ClosedStamp[currentIndex] = gen;
+                expanded++;
+
+                int cx = currentIndex % width;
+                int cy = currentIndex / width;
+                float currentG = ws.GScore[currentIndex];
+
                 for (int n = 0; n < Neighbours.Length; n++)
                 {
                     var offset = Neighbours[n];
-                    var next = current + offset;
-                    if (!world.InBounds(next.X, next.Y) || world.IsBlocked(next)) continue;
+                    int nx = cx + offset.X;
+                    int ny = cy + offset.Y;
+                    if (!world.InBounds(nx, ny) || world.IsBlocked(nx, ny)) continue;
 
                     bool diagonal = offset.X != 0 && offset.Y != 0;
                     if (diagonal)
                     {
-                        // Both orthogonal shoulders must be open, so characters never slip
-                        // diagonally through a wall corner or closed door.
-                        if (world.IsBlocked(current.X + offset.X, current.Y) ||
-                            world.IsBlocked(current.X, current.Y + offset.Y))
+                        if (world.IsBlocked(cx + offset.X, cy) || world.IsBlocked(cx, cy + offset.Y))
                         {
                             continue;
                         }
                     }
 
-                    int nextIndex = next.Y * width + next.X;
-                    if (closed[nextIndex]) continue;
+                    int nextIndex = ny * width + nx;
+                    if (ws.ClosedStamp[nextIndex] == gen) continue;
 
-                    float tentative = gScore[currentIndex] + (diagonal ? DiagonalCost : StraightCost);
-                    if (tentative >= gScore[nextIndex]) continue;
+                    float tentative = currentG + (diagonal ? DiagonalCost : StraightCost);
+                    if (ws.SeenStamp[nextIndex] == gen && tentative >= ws.GScore[nextIndex]) continue;
 
-                    cameFrom[nextIndex] = currentIndex;
-                    gScore[nextIndex] = tentative;
-                    fScore[nextIndex] = tentative + Heuristic(next, goal);
-                    open.Push(nextIndex, fScore[nextIndex]);
+                    ws.SeenStamp[nextIndex] = gen;
+                    ws.CameFrom[nextIndex] = currentIndex;
+                    ws.GScore[nextIndex] = tentative;
+                    ws.Open.Push(nextIndex, tentative + Heuristic(nx, ny, goal.X, goal.Y));
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Single-pass multi-goal A* search to the nearest reachable cell in <paramref name="goals"/>.
+        /// Replaces repeated per-candidate A* calls in FindPathToEntity.
+        /// </summary>
+        public static List<IsoCell> FindPathToAny(
+            IsoWorld world,
+            IsoCell start,
+            IReadOnlyList<IsoCell> goals,
+            out IsoCell reachedGoal,
+            bool includeStart = false,
+            int maxExpandedNodes = DefaultMaxExpandedNodes,
+            IsoPathfinderWorkspace workspace = null)
+        {
+            reachedGoal = start;
+            if (world == null) throw new ArgumentNullException(nameof(world));
+            if (goals == null || goals.Count == 0 || !world.InBounds(start.X, start.Y)) return null;
+
+            var ws = workspace ?? Shared;
+            int width = world.Width;
+            int count = width * world.Height;
+            int gen = ws.BeginSearch(count);
+
+            int validGoals = 0;
+            for (int i = 0; i < goals.Count; i++)
+            {
+                var g = goals[i];
+                if (!world.InBounds(g.X, g.Y) || world.IsBlocked(g)) continue;
+                if (g == start)
+                {
+                    reachedGoal = start;
+                    return includeStart ? new List<IsoCell> { start } : new List<IsoCell>();
+                }
+                ws.GoalStamp[g.Y * width + g.X] = gen;
+                validGoals++;
+            }
+            if (validGoals == 0) return null;
+
+            int startIndex = start.Y * width + start.X;
+            ws.SeenStamp[startIndex] = gen;
+            ws.GScore[startIndex] = 0f;
+            ws.CameFrom[startIndex] = -1;
+            ws.Open.Push(startIndex, MinHeuristic(start.X, start.Y, goals, world));
+
+            int expanded = 0;
+            int budget = maxExpandedNodes > 0 ? maxExpandedNodes : DefaultMaxExpandedNodes;
+
+            while (ws.Open.Count > 0 && expanded < budget)
+            {
+                int currentIndex = ws.Open.Pop();
+                if (ws.ClosedStamp[currentIndex] == gen) continue;
+
+                if (ws.GoalStamp[currentIndex] == gen)
+                {
+                    reachedGoal = new IsoCell(currentIndex % width, currentIndex / width);
+                    return Reconstruct(ws.CameFrom, currentIndex, width, includeStart);
+                }
+
+                ws.ClosedStamp[currentIndex] = gen;
+                expanded++;
+
+                int cx = currentIndex % width;
+                int cy = currentIndex / width;
+                float currentG = ws.GScore[currentIndex];
+
+                for (int n = 0; n < Neighbours.Length; n++)
+                {
+                    var offset = Neighbours[n];
+                    int nx = cx + offset.X;
+                    int ny = cy + offset.Y;
+                    if (!world.InBounds(nx, ny) || world.IsBlocked(nx, ny)) continue;
+
+                    bool diagonal = offset.X != 0 && offset.Y != 0;
+                    if (diagonal)
+                    {
+                        if (world.IsBlocked(cx + offset.X, cy) || world.IsBlocked(cx, cy + offset.Y))
+                        {
+                            continue;
+                        }
+                    }
+
+                    int nextIndex = ny * width + nx;
+                    if (ws.ClosedStamp[nextIndex] == gen) continue;
+
+                    float tentative = currentG + (diagonal ? DiagonalCost : StraightCost);
+                    if (ws.SeenStamp[nextIndex] == gen && tentative >= ws.GScore[nextIndex]) continue;
+
+                    ws.SeenStamp[nextIndex] = gen;
+                    ws.CameFrom[nextIndex] = currentIndex;
+                    ws.GScore[nextIndex] = tentative;
+                    ws.Open.Push(nextIndex, tentative + MinHeuristic(nx, ny, goals, world));
                 }
             }
 
@@ -106,36 +263,16 @@ namespace ConcreteWinter.Iso.Core
             var candidates = world.GetAdjacentCells(entity);
             if (candidates.Count == 0) return null;
 
-            List<IsoCell> best = null;
-            IsoCell bestEnd = start;
-            float bestCost = float.MaxValue;
-
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                var candidate = candidates[i];
-                if (world.IsBlocked(candidate)) continue;
-                var path = FindPath(world, start, candidate);
-                if (path == null) continue;
-                float cost = path.Count + Heuristic(start, candidate) * 0.01f;
-                if (cost < bestCost)
-                {
-                    bestCost = cost;
-                    best = path;
-                    bestEnd = candidate;
-                }
-            }
-
-            endCell = bestEnd;
-            return best;
+            return FindPathToAny(world, start, candidates, out endCell, includeStart: false);
         }
 
         public static bool IsInInteractionRange(IsoEntity entity, float gridX, float gridY)
         {
             if (entity == null) return false;
+            int px = IsoWorld.RoundToCell(gridX);
+            int py = IsoWorld.RoundToCell(gridY);
             for (int i = 0; i < entity.Cells.Count; i++)
             {
-                int px = IsoWorld.RoundToCell(gridX);
-                int py = IsoWorld.RoundToCell(gridY);
                 int dx = Math.Abs(entity.Cells[i].X - px);
                 int dy = Math.Abs(entity.Cells[i].Y - py);
                 if (dx <= 1 && dy <= 1) return true;
@@ -143,13 +280,28 @@ namespace ConcreteWinter.Iso.Core
             return false;
         }
 
-        private static float Heuristic(IsoCell a, IsoCell b)
+        private static float Heuristic(IsoCell a, IsoCell b) => Heuristic(a.X, a.Y, b.X, b.Y);
+
+        private static float Heuristic(int ax, int ay, int bx, int by)
         {
-            int dx = Math.Abs(a.X - b.X);
-            int dy = Math.Abs(a.Y - b.Y);
+            int dx = Math.Abs(ax - bx);
+            int dy = Math.Abs(ay - by);
             int diagonal = Math.Min(dx, dy);
             int straight = Math.Max(dx, dy) - diagonal;
             return diagonal * DiagonalCost + straight * StraightCost;
+        }
+
+        private static float MinHeuristic(int x, int y, IReadOnlyList<IsoCell> goals, IsoWorld world)
+        {
+            float best = float.MaxValue;
+            for (int i = 0; i < goals.Count; i++)
+            {
+                var g = goals[i];
+                if (!world.InBounds(g.X, g.Y) || world.IsBlocked(g)) continue;
+                float h = Heuristic(x, y, g.X, g.Y);
+                if (h < best) best = h;
+            }
+            return best < float.MaxValue ? best : 0f;
         }
 
         private static List<IsoCell> Reconstruct(int[] cameFrom, int endIndex, int width, bool includeStart)
@@ -170,7 +322,7 @@ namespace ConcreteWinter.Iso.Core
             return reversed;
         }
 
-        private sealed class MinHeap
+        internal sealed class MinHeap
         {
             private struct Entry
             {
@@ -187,6 +339,8 @@ namespace ConcreteWinter.Iso.Core
             {
                 _items = new Entry[Math.Max(4, capacity)];
             }
+
+            public void Clear() => _count = 0;
 
             public void Push(int index, float key)
             {

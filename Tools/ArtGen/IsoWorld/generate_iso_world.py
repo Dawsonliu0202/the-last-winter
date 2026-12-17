@@ -35,10 +35,16 @@ sys.path.insert(0, str(HERE))
 import palette  # noqa: E402
 from tiles import TILE_FUNCS  # noqa: E402
 from walls import WALL_FUNCS  # noqa: E402
+import ground_clean  # noqa: E402,F401  (re-registers the calm Stage 1 ground tiles)
 import props  # noqa: E402,F401  (registers interior props)
 import props_b  # noqa: E402,F401  (registers street props, flames, FX)
 import props_c  # noqa: E402,F401  (registers rooftop / storefront variety props)
 import signs  # noqa: E402,F401  (registers the five Chinese shop/landmark signs)
+import facades  # noqa: E402,F401  (base/detail/fascia/interior walls + roof variants)
+try:
+    import props_fix  # noqa: E402,F401  (rebuilt flat-placeholder props: ATM / bin / arch / wheel)
+except ImportError:  # the pack must stay buildable while the rebuild lands
+    props_fix = None
 from propkit import PROP_FUNCS  # noqa: E402
 import characters as CH  # noqa: E402
 
@@ -60,7 +66,7 @@ TILE_ORDER = [
     "tile_floor_store_a", "tile_floor_store_b",
     "tile_floor_home_a", "tile_floor_home_b",
     "tile_roof_snow", "tile_roof_store", "tile_roof_home", "tile_roof_rust", "tile_roof_tar",
-]
+] + facades.ROOF_ORDER
 
 TILE_META = {
     "tile_road_a": ("ground_tile", "road", "Dark wet asphalt with twin tyre ruts, gentle snow patches (~18% snow-family pixels), sparse aggregate and two hairline cracks. Default road tile; big soft shapes, low speckle."),
@@ -111,6 +117,13 @@ WALL_META = {
     "door_wood": ("door_block", "door", "Plank door in a brick surround: iron strap hinges, ring handle, small dim window, stone threshold and snow."),
     "door_metal": ("door_block", "door", "Riveted steel service door: barred window, hazard chevrons, lever handle, label plate, diagonal brace and rust streaks."),
 }
+
+# Facade composition kit (plain base walls, detail overlays, shop fascias,
+# interior cut-section walls) and roof variants/edge trim live in facades.py.
+FACADE_ORDER = list(facades.FACADE_ORDER)
+WALL_ORDER += FACADE_ORDER
+WALL_META.update(facades.FACADE_META)
+TILE_META.update(facades.ROOF_META)
 
 # prop name -> (category, footprint [tx, ty], blocking, notes)
 PROP_META = {
@@ -180,6 +193,34 @@ FLAME_OVERLAY = {
     "place_bottom_center_at_px_in_fire_barrel": [32, 60],
     "note": "Draw flames over prop_fire_barrel.png with the frame's bottom-centre placed at (32,60) in fire_barrel image pixels; add fx_glow beneath for light.",
 }
+
+# Props rebuilt by props_fix.py: they replace early flat-colour placeholders that
+# were written outside this pack (4-6 unique colours each, no 1px outline, no
+# isometric shading).  Registered here so the pack owns them and the colour gate
+# in main() keeps them from regressing.
+REBUILT_PROPS = {
+    "prop_atm_kiosk": ("structure", [1, 1], True,
+                       "Bank ATM alcove: concrete plinth, dark steel housing, glowing amber screen with pixel text rows, keypad, "
+                       "card slot and cash tray, snow cap on the top, rust streaks and a snow drift at the foot. 80x112, bottom-centre anchor."),
+    "prop_trash_bin": ("container", [1, 1], True,
+                       "Municipal ribbed steel trash bin: horizontal hoops, side handle, lid knocked askew with a black liner bag "
+                       "spilling over the rim, rust at the base and a thin snow crust on the lid. 64x72, bottom-centre anchor."),
+    "prop_circus_arch": ("structure", [3, 2], True,
+                        "Ruined fairground circus arch: stepped pixel arch in faded red/cream stripes, a row of dead and surviving "
+                        "bulbs along the crown, flaking paint, torn banner stubs, snow piled on the arch and ground, rusted iron feet. "
+                        "192x160, bottom-centre anchor; the 3x2 footprint posts block."),
+    "prop_ferris_wheel": ("structure", [3, 3], True,
+                          "Abandoned ferris wheel: twin rims with 12 spokes, gondolas (one missing, one hanging askew), central hub, "
+                          "A-frame legs on a concrete base, snow on the cross beams and gondola roofs, oxide blooms. "
+                          "192x192, bottom-centre anchor; the base blocks."),
+}
+for _rebuilt_name, _rebuilt_meta in REBUILT_PROPS.items():
+    if _rebuilt_name in PROP_FUNCS:
+        PROP_META[_rebuilt_name] = _rebuilt_meta
+
+# Sprites that must keep real pixel-art shading (colour gate).  Ground/roof
+# tiles are deliberately calm two-to-four tone fields, so they are exempt.
+RICH_REQUIRED = set(REBUILT_PROPS)
 
 ROW_ORDER = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
 ROW_DESCRIPTION = {
@@ -287,6 +328,11 @@ EXPECTED_SIZES = {
     "prop_roof_watertank": (72, 96),
     "prop_skylight": (64, 32),
     "prop_awning_green": (80, 52),
+    # rebuilt flat-placeholder props (props_fix.py)
+    "prop_atm_kiosk": (80, 112),
+    "prop_trash_bin": (64, 72),
+    "prop_circus_arch": (192, 160),
+    "prop_ferris_wheel": (192, 192),
 }
 
 
@@ -376,8 +422,12 @@ def main():
     report.append("Tile diamond fill (1024 opaque px): " + ("all ok" if not tile_problems else "; ".join(tile_problems)))
 
     # wall fill checks: top cap rows 0..31 fully filled, faces extend 72 px
+    # (detail overlays are intentionally sparse transparent layers, so they are
+    #  excluded: they only have to align with the wall grid, not fill it)
     wall_problems = []
     for name in WALL_ORDER:
+        if name.startswith("wall_det_"):
+            continue
         img = images[name + ".png"]
         # top cap: every pixel of the 64x32 diamond rows must be opaque
         for y in range(32):
@@ -419,6 +469,9 @@ def main():
 
     # palette check: all opaque / semi-opaque colours must be palette colours (FX alpha variants allowed)
     allowed = {tuple(v[:3]) for v in palette.ALL.values()}
+    # the calm Stage 1 ground ramp ships its own close-tone palette (registered here
+    # so it is explicit rather than an off-palette leak)
+    allowed |= set(ground_clean.GROUND_PALETTE)
     non_palette = {}
     for fname, img in images.items():
         px = img.load()
@@ -439,6 +492,40 @@ def main():
                 if a > 0:
                     unique_rgb.add((r, g, b))
     report.append(f"Unique RGB colours used across pack: {len(unique_rgb)} (palette defines {len(allowed)})")
+
+    # ---- pixel-art richness gate -------------------------------------------------
+    # A "prop" made of 3-6 flat colours reads as programmer art next to the rest of
+    # the pack (22-35 colours).  Ground/roof tiles are intentionally calm two-to-four
+    # tone fields, so they are exempt; FX and character sheets are handled elsewhere.
+    flat_sprites = {}
+    for fname, img in images.items():
+        stem = fname[:-4]
+        if stem.startswith(("tile_", "fx_")) or stem.endswith("_sheet"):
+            continue
+        px = img.load()
+        cols = set()
+        for y in range(img.height):
+            for x in range(img.width):
+                r, g, b, a = px[x, y]
+                if a > 0:
+                    cols.add((r, g, b))
+        if len(cols) < 14:
+            flat_sprites[stem] = len(cols)
+    gate_fail = sorted(
+        n for n in RICH_REQUIRED
+        if n + ".png" not in images or flat_sprites.get(n, 99) < 14
+    )
+    missing_required = sorted(n for n in RICH_REQUIRED if n + ".png" not in images)
+    report.append(
+        "Pixel-art richness gate (>=14 unique colours): "
+        + ("all rebuilt props pass" if not gate_fail else "FAILED: " + ", ".join(gate_fail))
+        + ("" if not missing_required else " | missing from pack: " + ", ".join(missing_required))
+    )
+    report.append(
+        "Sprites still below 14 colours (B2 debt, ground/roof tiles excluded): "
+        + (", ".join(f"{k}={v}" for k, v in sorted(flat_sprites.items(), key=lambda kv: kv[1])) or "none")
+    )
+
 
     # ---- ground-tile readability report (guard against static/noise regressions) ----
     ground_names = ["tile_snow_a", "tile_snow_b", "tile_snow_c", "tile_snow_dirt",
@@ -620,7 +707,7 @@ def main():
     report.append(f"Manifest asset entries: {len(assets)}")
     CHECK_PATH.write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
-    if problems or corner_problems or tile_problems or wall_problems or sheet_problems or non_palette:
+    if problems or corner_problems or tile_problems or wall_problems or sheet_problems or non_palette or gate_fail:
         print("WARNING: self-check reported problems (see manifest_check.txt)")
         return 1
     return 0

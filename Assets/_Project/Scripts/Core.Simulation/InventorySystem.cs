@@ -20,6 +20,9 @@ namespace ConcreteWinter.Core.Simulation
 
         public int SlotCapacity { get; private set; } = 12;
         public float BaseMaxCarryWeightKg { get; } = 35.0f;
+        /// <summary>Extra carry weight unlocked by gear upgrades (waterproof reinforced pack).</summary>
+        public float BonusCarryWeightKg { get; private set; }
+        public float MaxCarryWeightKg => BaseMaxCarryWeightKg + BonusCarryWeightKg;
         public bool IsWaterproofReinforced { get; private set; }
 
         public IReadOnlyList<InventoryItemEntry> Entries => _slots;
@@ -29,10 +32,11 @@ namespace ConcreteWinter.Core.Simulation
             _tables = tables ?? throw new ArgumentNullException(nameof(tables));
         }
 
-        public void SetCapacity(int capacity, bool waterproof)
+        public void SetCapacity(int capacity, bool waterproof, float bonusCarryWeightKg = 0f)
         {
             SlotCapacity = Math.Max(12, capacity);
             IsWaterproofReinforced = waterproof;
+            BonusCarryWeightKg = Math.Max(0f, bonusCarryWeightKg);
         }
 
         public void ClearAndLoad(IEnumerable<InventoryItemEntry> entries, int capacity, bool waterproof)
@@ -40,6 +44,7 @@ namespace ConcreteWinter.Core.Simulation
             _slots.Clear();
             SlotCapacity = Math.Max(12, capacity);
             IsWaterproofReinforced = waterproof;
+            BonusCarryWeightKg = 0f;
             if (entries == null) return;
 
             foreach (var e in entries)

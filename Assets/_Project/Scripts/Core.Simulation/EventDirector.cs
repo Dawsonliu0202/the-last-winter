@@ -9,6 +9,7 @@ namespace ConcreteWinter.Core.Simulation
         private readonly HashSet<string> _triggeredEventIds = new HashSet<string>(StringComparer.Ordinal);
         private int _lastDynamicEventDay = -10;
         private int _lastRadioBroadcastDay = -1;
+        private int _lastRadioMinute = -1;
 
         public IReadOnlyCollection<string> TriggeredEventIds => _triggeredEventIds;
         public StoryEventPrompt ActivePrompt { get; private set; }
@@ -49,18 +50,46 @@ namespace ConcreteWinter.Core.Simulation
 
             if (ActivePrompt != null) return;
 
-            // Radio broadcasts at 20:00 if player owns radio
-            if (survival.HasRadio && time.MinuteOfDay == 1200 && _lastRadioBroadcastDay != time.Day)
+            // Radio broadcasts three times a day if the player owns a second-hand radio.
+            if (survival.HasRadio && (time.MinuteOfDay == 480 || time.MinuteOfDay == 750 || time.MinuteOfDay == 1200) &&
+                (_lastRadioBroadcastDay != time.Day || _lastRadioMinute != time.MinuteOfDay))
             {
                 _lastRadioBroadcastDay = time.Day;
-                string broadcast = weather.StageId switch
+                _lastRadioMinute = time.MinuteOfDay;
+                string broadcast;
+                if (time.MinuteOfDay == 480)
                 {
-                    WeatherStageId.FreezingRain => "【二手收音机】灰港气象台：强冻雨持续，夜间低温跌破零下五度，市政提醒切勿在公共隔间留宿。",
-                    WeatherStageId.EarlySnow => "【二手收音机】灰港早间新闻：连日降雪导致老城区垃圾清运减量，青云国际烂尾楼严禁非法闯入。",
-                    WeatherStageId.ExtremeBlizzard => "【二手收音机】极寒红色预警！暴雪封城，能见度不足八米，多数商铺提前歇业！",
-                    WeatherStageId.SpringThaw => "【二手收音机】市政通知：主干道铲雪车陆续恢复作业，融雪湿冷谨防流感。",
-                    _ => "【二手收音机】失真的老歌在雪夜沙沙响着，提醒你还活着。"
-                };
+                    broadcast = weather.StageId switch
+                    {
+                        WeatherStageId.FreezingRain => "【二手收音机·早间】灰港气象台：冻雨持续，路面结冰，桥洞一带夜间气温跌破零下五度。",
+                        WeatherStageId.EarlySnow => "【二手收音机·早间】连日降雪，老城区垃圾清运减量；青云国际烂尾楼严禁非法闯入。",
+                        WeatherStageId.ExtremeBlizzard => "【二手收音机·早间】极寒红色预警！暴雪封城，能见度不足八米，多数商铺提前歇业。",
+                        WeatherStageId.SpringThaw => "【二手收音机·早间】市政通知：主干道铲雪车恢复作业，融雪湿冷谨防流感。",
+                        _ => "【二手收音机·早间】失真的老歌在风雪里沙沙响着，提醒你还活着。"
+                    };
+                }
+                else if (time.MinuteOfDay == 750)
+                {
+                    broadcast = weather.StageId switch
+                    {
+                        WeatherStageId.FreezingRain => "【二手收音机·午间】回收站行情：雨天废纸压价，铁和铜线仍按秤收。",
+                        WeatherStageId.EarlySnow => "【二手收音机·午间】老周废品站照常开门；面包店后门每天 21 点到 22 点清临期面包。",
+                        WeatherStageId.ExtremeBlizzard => "【二手收音机·午间】暴雪期间废品收购价打七五折，便利店热食涨价，注意体面度。",
+                        WeatherStageId.SpringThaw => "【二手收音机·午间】融雪天垃圾堆里什么都泡烂了，挑东西的时候留意玻璃。",
+                        _ => "【二手收音机·午间】地方台插播了一段走调的天气预报。"
+                    };
+                }
+                else
+                {
+                    broadcast = weather.StageId switch
+                    {
+                        WeatherStageId.FreezingRain => "【二手收音机·晚间】强冻雨持续，市政提醒切勿在公共隔间留宿。",
+                        WeatherStageId.EarlySnow => "【二手收音机·晚间】青云国际烂尾楼又有人被抬下来，说是冻伤。",
+                        WeatherStageId.ExtremeBlizzard => "【二手收音机·晚间】极寒红色预警持续，天黑后尽量别在街上停留。",
+                        WeatherStageId.SpringThaw => "【二手收音机·晚间】雪化了，河岸的冰面脆得很，别踩上去。",
+                        _ => "【二手收音机·晚间】失真的老歌在雪夜沙沙响着，提醒你还活着。"
+                    };
+                }
                 bus?.Publish(new AudioCueEvent(AudioCueId.RadioStatic));
                 bus?.Publish(new ToastNotificationEvent(broadcast));
             }
@@ -130,11 +159,11 @@ namespace ConcreteWinter.Core.Simulation
                 TriggerPrompt(new StoryEventPrompt
                 {
                     EventId = "spine_zoo_memory",
-                    Title = "旧兽舍前：有时候 0.01 不等于 0",
-                    Body = "锈穿的“黑熊馆·禁投喂”铁牌在狂风里吱嘎作响。你想起自己曾自掏腰包给被克扣口粮的病熊买食、跟虐待动物的混账翻脸的日子；也想起那把抢险中队带出来的消防斧。",
+                    Title = "旧兽舍的铁牌",
+                    Body = "铁牌上还认得出“黑熊馆·禁投喂”。你以前在这里偷偷喂过一头病熊，也在这里跟人动过手。铁牌下面挂着一把锈锁。",
                     Options =
                     {
-                        new StoryEventOption { OptionId = "remember_bear", Label = "握紧消防斧，把这份记忆刻进手记", Hint = "人性+10，意志+12" }
+                        new StoryEventOption { OptionId = "remember_bear", Label = "把这件事记进手记", Hint = "人性+10，意志+12" }
                     }
                 }, bus);
                 return;

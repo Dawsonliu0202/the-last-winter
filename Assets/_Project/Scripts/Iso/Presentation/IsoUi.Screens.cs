@@ -23,7 +23,15 @@ namespace ConcreteWinter.Iso.Presentation
             RestPicker,
             ItemPicker,
             Dialogue,
-            Death
+            Death,
+            Craft,
+            Trade,
+            Journal,
+            StoryEvent,
+            Ending,
+            Shelter,
+            SaveSlots,
+            NewGameConfig
         }
 
         private OverlayKind _overlayKind;
@@ -210,8 +218,9 @@ namespace ConcreteWinter.Iso.Presentation
             CloseOverlay();
             SetHudVisible(true);
             _hudPromptRoot.SetActive(false);
-            if (showHints) ShowControlHints(15f);
-            else if (_hudControlHintsRoot != null) _hudControlHintsRoot.SetActive(false);
+            // Controls live in the pause/settings panel, not across the bottom-left of the
+            // playfield. Keep the playfield readable.
+            if (_hudControlHintsRoot != null) _hudControlHintsRoot.SetActive(false);
         }
 
         public void ShowPause()
@@ -248,7 +257,10 @@ namespace ConcreteWinter.Iso.Presentation
         public void ShowMap()
         {
             _overlayKind = OverlayKind.Map;
-            BeginOverlay(0.62f, false);
+            _mapFloorId = _game.Session != null ? _game.Session.CurrentFloorId : IsoGameSession.GroundFloorId;
+            _mapZoom = string.Equals(_mapFloorId, IsoGameSession.GroundFloorId, StringComparison.Ordinal) ? 1.0f : 1.0f;
+            CenterMapOnPlayerOrCenter();
+            BeginOverlay(0.68f, false);
             BuildMapScreen();
         }
 
@@ -314,21 +326,37 @@ namespace ConcreteWinter.Iso.Presentation
 
         private void BuildTitle()
         {
-            var panel = Panel(_overlayContent, "TitlePanel", "ui_panel_dark", 26f, 24f, 430f, 492f);
+            var panel = Panel(_overlayContent, "TitlePanel", "ui_panel_dark", 26f, 36f, 434f, 480f);
             panel.color = new Color(1f, 1f, 1f, 0.96f);
 
             var logo = Img(panel.transform, "Logo", "logo_concrete_winter", false, false);
-            Place(logo.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(18f, -12f), new Vector2(394f, 148f));
-            TxtAt(panel.transform, "Tagline", "第一夜 · 桥洞街", 12, Amber, TextAnchor.MiddleLeft, 28f, 162f, 360f, 20f);
-            TxtAt(panel.transform, "Quote", "“风雪落下来之前，先点着火。”", 12, Muted, TextAnchor.MiddleLeft, 28f, 184f, 370f, 20f);
+            Place(logo.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -10f), new Vector2(394f, 132f));
+            TxtAt(panel.transform, "Tagline", "灰港 · 四十五日硬核都市生存", 12, Amber, TextAnchor.MiddleLeft, 28f, 148f, 378f, 18f);
+            TxtAt(panel.transform, "Quote", "“风雪落下来之前，先点着火。”", 12, Muted, TextAnchor.MiddleLeft, 28f, 168f, 378f, 18f);
 
-            Btn(panel.transform, "StartNew", "开始新的夜晚", 28f, 230f, 374f, 44f, () => _game.StartNewGame(), 24, true, AmberBright);
-            Btn(panel.transform, "Settings", "设置", 28f, 286f, 374f, 40f, () => _game.OpenSettingsFromTitle(), 24);
-            Btn(panel.transform, "Quit", "离开灰港", 28f, 338f, 374f, 40f, () => _game.QuitGame(), 24, true, Muted);
+            var latest = _game.GetLatestPlayableSlot();
+            var allSlots = _game.ListSaveSlots();
+            string continueLabel = latest != null
+                ? $"继续生存 · 第 {latest.DayCount} 天"
+                : "继续上一次生存（暂无存档）";
+            Btn(panel.transform, "Continue", continueLabel, 28f, 198f, 378f, 40f,
+                () => _game.ContinueLatestSave(), latest != null ? 24 : 12, latest != null, latest != null ? AmberBright : Muted);
 
-            TxtAt(panel.transform, "Controls", "WASD 移动  ·  左键 点地 / 交互  ·  右键 更多动作", 12, Muted, TextAnchor.MiddleLeft, 28f, 414f, 380f, 18f);
-            TxtAt(panel.transform, "Controls2", "Tab 行囊  ·  M 地图  ·  F 照明  ·  Esc 暂停", 12, Muted, TextAnchor.MiddleLeft, 28f, 434f, 380f, 18f);
-            TxtAt(panel.transform, "Footer", "桥洞街 · 垂直切片", 12, new Color(0.66f, 0.72f, 0.74f, 0.8f), TextAnchor.MiddleLeft, 28f, 462f, 380f, 18f);
+            Btn(panel.transform, "StartNew", "开启新寒冬", 28f, 246f, 378f, 40f,
+                () => _game.OpenNewGameConfig(), 24, true, latest == null ? AmberBright : Bone);
+
+            string slotsLabel = allSlots.Count > 0 ? $"选择 / 管理存档（{allSlots.Count}）" : "选择 / 管理存档";
+            Btn(panel.transform, "SaveSlots", slotsLabel, 28f, 294f, 378f, 38f,
+                () => _game.OpenSaveSlots(), 12, true, Bone);
+
+            Btn(panel.transform, "Settings", "设置", 28f, 340f, 378f, 36f,
+                () => _game.OpenSettingsFromTitle(), 12);
+
+            Btn(panel.transform, "Quit", "退出游戏", 28f, 384f, 378f, 36f,
+                () => _game.QuitGame(), 12, true, Muted);
+
+            TxtAt(panel.transform, "Controls", "WASD 移动 · 左键 交互 · 右键 菜单 · Tab 行囊 · M 地图", 12, Muted, TextAnchor.MiddleLeft, 28f, 432f, 380f, 16f);
+            TxtAt(panel.transform, "Footer", "多槽位原子存档 · 完整键位说明在游戏内按 Esc 查看", 12, new Color(0.66f, 0.72f, 0.74f, 0.82f), TextAnchor.MiddleLeft, 28f, 454f, 380f, 16f);
         }
 
         // ------------------------------------------------------------------ pause & settings
@@ -336,17 +364,40 @@ namespace ConcreteWinter.Iso.Presentation
         private void BuildPause()
         {
             var session = _game.Session;
-            var panel = Panel(_overlayContent, "PausePanel", "ui_panel_dark", 250f, 92f, 460f, 348f);
-            TxtAt(panel.transform, "Title", "停火", 24, AmberBright, TextAnchor.MiddleLeft, 28f, 16f, 360f, 34f);
-            string where = session != null ? $"{session.World.GetLocationName(session.PlayerGridX, session.PlayerGridY)} · 第 {session.Clock.Day} 天 {session.Clock.CurrentTime.Hour:00}:{session.Clock.CurrentTime.Minute:00}" : "";
-            TxtAt(panel.transform, "Where", where, 12, Muted, TextAnchor.MiddleLeft, 28f, 50f, 404f, 20f);
-            TxtAt(panel.transform, "Paused", "时间停在这里。", 12, Muted, TextAnchor.MiddleRight, 250f, 50f, 180f, 20f);
+            var panel = Panel(_overlayContent, "PausePanel", "ui_panel_dark", 240f, 68f, 480f, 404f);
+            TxtAt(panel.transform, "Title", "暂停", 24, AmberBright, TextAnchor.MiddleLeft, 28f, 14f, 240f, 34f);
 
-            Btn(panel.transform, "Resume", "继续求生", 28f, 78f, 404f, 42f, () => _game.ResumeGame(), 24, true, AmberBright);
-            Btn(panel.transform, "Settings", "设置", 28f, 128f, 404f, 40f, () => _game.OpenSettingsFromPause(), 24);
-            Btn(panel.transform, "Title", "返回标题（不保存）", 28f, 176f, 404f, 40f, () => _game.ReturnToTitle(), 24);
-            Btn(panel.transform, "Quit", "离开灰港", 28f, 224f, 404f, 40f, () => _game.QuitGame(), 24, true, Muted);
-            TxtAt(panel.transform, "Hint", "Esc 继续  ·  Tab 行囊  ·  M 地图", 12, new Color(0.66f, 0.72f, 0.74f, 0.8f), TextAnchor.MiddleLeft, 28f, 286f, 380f, 20f);
+            string slotName = _game.ActiveSlotMeta != null ? _game.ActiveSlotMeta.SlotName : "当前档案";
+            string where = session != null
+                ? $"{slotName} · {session.World.GetLocationName(session.PlayerGridX, session.PlayerGridY)} · 第 {session.Clock.Day} 天 {session.Clock.CurrentTime.Hour:00}:{session.Clock.CurrentTime.Minute:00}"
+                : "";
+            TxtAt(panel.transform, "Where", where, 12, Muted, TextAnchor.MiddleLeft, 28f, 48f, 424f, 18f);
+
+            string policyText = session != null ? "存档规则：" + FormatSavePolicy(session.Difficulty.Current.SavePolicy) : "";
+            TxtAt(panel.transform, "Policy", policyText, 12, Amber, TextAnchor.MiddleLeft, 28f, 68f, 424f, 18f);
+
+            string saveBlockedReason = string.Empty;
+            bool canSave = session != null && session.CanManualSaveNow(out saveBlockedReason);
+
+            Btn(panel.transform, "Resume", "继续游戏", 28f, 96f, 424f, 40f, () => _game.ResumeGame(), 24, true, AmberBright);
+            Btn(panel.transform, "Save", canSave ? "保存游戏" : "保存游戏（需靠近庇护所）", 28f, 144f, 424f, 40f, () => _game.ManualSaveActiveSlot(),
+                canSave ? 24 : 12, true, canSave ? Green : Muted);
+            Btn(panel.transform, "Settings", "设置与操作", 28f, 192f, 424f, 40f, () => _game.OpenSettingsFromPause(), 24);
+
+            string titleBtnLabel = canSave
+                ? "保存并返回标题"
+                : (_game.ConfirmingExitWithoutSave ? "再次点击：不保存返回标题" : "返回标题（当前位置无法保存）");
+            Color titleBtnColor = _game.ConfirmingExitWithoutSave ? Red : Bone;
+            Btn(panel.transform, "Title", titleBtnLabel, 28f, 240f, 424f, 40f, () => _game.RequestReturnToTitleFromPause(),
+                canSave ? 24 : 12, true, titleBtnColor);
+
+            Btn(panel.transform, "Quit", "离开灰港", 28f, 288f, 424f, 38f, () => _game.QuitGame(), 12, true, Muted);
+
+            string saveNote = canSave
+                ? "可立即保存；每日清晨 06:00 也会自动存档。"
+                : saveBlockedReason;
+            TxtAt(panel.transform, "SaveNote", saveNote, 12, canSave ? Green : Amber, TextAnchor.MiddleLeft, 28f, 338f, 424f, 18f);
+            TxtAt(panel.transform, "Hint", "Esc 继续  ·  Tab 行囊  ·  M 地图  ·  J 手记  ·  B 制作", 12, new Color(0.66f, 0.72f, 0.74f, 0.8f), TextAnchor.MiddleLeft, 28f, 366f, 424f, 18f);
         }
 
         private void BuildSettings()
@@ -377,10 +428,11 @@ namespace ConcreteWinter.Iso.Presentation
 
             TxtAt(panel.transform, "ControlsTitle", "操作", 24, AmberBright, TextAnchor.MiddleLeft, 28f, 168f, 300f, 34f);
             string controls =
-                "移动  WASD / 方向键          点地移动  鼠标左键\n" +
-                "交互  鼠标左键 / E             更多动作  鼠标右键\n" +
-                "行囊  Tab                      地图  M\n" +
-                "照明  F                        暂停  Esc";
+                "移动  WASD / 方向键       点地移动  鼠标左键        交互  鼠标左键 / E\n" +
+                "更多动作  鼠标右键        奔跑  Shift       蹲伏  C\n" +
+                "行囊  Tab        地图  M        手记  J        制作  B\n" +
+                "面具  Q        照明  F        乞讨  G        挥斧  X（按住 Shift 重劈）\n" +
+                "休息  床上左键 / E        暂停  Esc";
             TxtAt(panel.transform, "Controls", controls, 12, Bone, TextAnchor.UpperLeft, 32f, 210f, 540f, 120f);
 
             Btn(panel.transform, "Back", "返回", 220f, 354f, 160f, 38f, () => _game.CloseSettings(), 24, true, AmberBright);
@@ -426,7 +478,7 @@ namespace ConcreteWinter.Iso.Presentation
             handle.rectTransform.anchorMin = new Vector2(0f, 0.5f);
             handle.rectTransform.anchorMax = new Vector2(0f, 0.5f);
             handle.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            handle.rectTransform.sizeDelta = new Vector2(18f, 24f);
+            handle.rectTransform.sizeDelta = new Vector2(14f, 18f);
             handle.rectTransform.anchoredPosition = Vector2.zero;
 
             var slider = go.GetComponent<Slider>();
@@ -467,7 +519,7 @@ namespace ConcreteWinter.Iso.Presentation
 
             // CENTER COLUMN
             TxtAt(panel.transform, "BagTitle", "行囊", 12, Amber, TextAnchor.MiddleLeft, 272f, 58f, 100f, 20f);
-            TxtAt(panel.transform, "BagWeight", $"负重 {session.Inventory.GetTotalWeightKg():F1} / {session.Inventory.BaseMaxCarryWeightKg:F0} kg", 12, Muted, TextAnchor.MiddleRight, 330f, 58f, 170f, 20f);
+            TxtAt(panel.transform, "BagWeight", $"负重 {session.Inventory.GetTotalWeightKg():F1} / {session.Inventory.MaxCarryWeightKg:F0} kg", 12, session.IsOverweight ? Red : Muted, TextAnchor.MiddleRight, 330f, 58f, 170f, 20f);
             BuildSlotGrid(panel.transform, 270f, 84f, ToStacks(session.Inventory.Entries), session.Inventory.SlotCapacity, false);
 
             // RIGHT COLUMN
@@ -536,6 +588,16 @@ namespace ConcreteWinter.Iso.Presentation
                         _inventorySelectedIndex = -1;
                         _game.UiDropSlot(idx);
                     }, 12);
+                    if (cfg.DisassembleTo != null && cfg.DisassembleTo.Count > 0)
+                    {
+                        Btn(panel.transform, "Disassemble", "拆解", 520f, 388f, 150f, 30f, () =>
+                        {
+                            int idx = _inventorySelectedIndex;
+                            _inventorySelectedIndex = -1;
+                            _game.DisassembleItem(idx);
+                            RefreshInventoryScreen();
+                        }, 12);
+                    }
                 }
             }
             else
@@ -568,8 +630,36 @@ namespace ConcreteWinter.Iso.Presentation
             AddCharacterBar(panel, "精神", $"{session.Survival.Sanity:F0}%", session.Survival.Sanity / session.Survival.MaxSanity, new Color(0.54f, 0.78f, 0.92f, 1f), 24f, y + 90f);
             AddCharacterBar(panel, "体力", $"{session.Survival.Stamina:F0}/{session.Survival.MaxStamina:F0}", session.Survival.Stamina / session.Survival.MaxStamina, new Color(0.72f, 0.78f, 0.45f, 1f), 24f, y + 120f);
 
-            TxtAt(panel, "Wet", $"大衣潮湿 {session.Thermal.Current.CoatWetness * 100f:F0}%  ·  体感 {session.Thermal.Current.EffectiveTempC:F1}℃", 12, Muted, TextAnchor.MiddleLeft, 24f, 344f, 240f, 20f);
-            TxtAt(panel, "Hints2", session.Thermal.Current.IsIndoors ? "室内，风被墙挡住了。" : (session.World.IsUnderpassAt((int)session.PlayerGridX, (int)session.PlayerGridY) ? "桥洞挡住了大半的风。" : "街上很冷。"), 12, new Color(0.66f, 0.72f, 0.74f, 0.85f), TextAnchor.MiddleLeft, 24f, 366f, 240f, 20f);
+            TxtAt(panel, "Wet", $"大衣潮湿 {session.Thermal.Current.CoatWetness * 100f:F0}%  ·  体感 {session.Thermal.Current.EffectiveTempC:F1}℃", 12, Muted, TextAnchor.MiddleLeft, 24f, 336f, 240f, 18f);
+            TxtAt(panel, "Hints2", session.Thermal.Current.IsIndoors ? "室内，风被墙挡住了。" : (session.World.IsUnderpassAt((int)session.PlayerGridX, (int)session.PlayerGridY) ? "桥洞挡住了大半的风。" : "街上很冷。"), 12, new Color(0.66f, 0.72f, 0.74f, 0.85f), TextAnchor.MiddleLeft, 24f, 356f, 240f, 18f);
+            string condition = FormatIllnessSummary(session.Survival.Illnesses);
+            TxtAt(panel, "Condition", condition, 12, session.Survival.Illnesses.Count > 0 ? Red : Muted, TextAnchor.MiddleLeft, 24f, 376f, 240f, 18f);
+            string gear = $"现金 ¥{session.Survival.CashYuan:F1}  ·  体面 {session.Survival.Decency:F0}  ·  人性 {session.Survival.Humanity:F0}";
+            TxtAt(panel, "Gear", gear, 12, Muted, TextAnchor.MiddleLeft, 24f, 396f, 250f, 18f);
+        }
+
+        private static string LocalizeIllnessName(IllnessType type)
+        {
+            return type switch
+            {
+                IllnessType.Frostbite => "冻疮",
+                IllnessType.Gastroenteritis => "急性肠胃炎",
+                IllnessType.Laceration => "裂伤",
+                IllnessType.Fever => "高烧",
+                _ => "病痛"
+            };
+        }
+
+        private static string FormatIllnessSummary(IReadOnlyList<ActiveIllness> illnesses)
+        {
+            if (illnesses == null || illnesses.Count == 0) return "伤病：无";
+            var names = new List<string>(illnesses.Count);
+            for (int i = 0; i < illnesses.Count; i++)
+            {
+                string n = LocalizeIllnessName(illnesses[i].Type);
+                if (!names.Contains(n)) names.Add(n);
+            }
+            return $"伤病：{string.Join("、", names)}";
         }
 
         private void AddCharacterBar(Transform parent, string label, string value, float ratio, Color color, float x, float y)
@@ -691,11 +781,21 @@ namespace ConcreteWinter.Iso.Presentation
             else if (cfg.Category == ItemCategory.Food)
             {
                 sb.AppendLine($"饱腹 +{cfg.HungerRestore:F0}  体温 {cfg.TempDelta:+0.0;-0.0;0.0}  精神 {cfg.SanityDelta:+0;-0;0}");
+                if (cfg.PerishDays > 0f) sb.AppendLine($"保质期：约 {cfg.PerishDays:F0} 天（腐坏会引发肠胃炎）。");
+                if (cfg.Id == "food_cheap_liquor") sb.AppendLine("先暖后冷：15 分钟后体温骤降 2.0℃，别靠它过夜。");
                 sb.AppendLine(SessionCookHint(cfg.Id));
             }
             else if (cfg.Category == ItemCategory.Med)
             {
-                sb.AppendLine(cfg.Id == "med_gauze" ? "干净纱布，可以处理轻微外伤。" : "凡士林，可以缓解冻裂和寒意。");
+                switch (cfg.Id)
+                {
+                    case "med_gauze": sb.AppendLine("干净纱布，可以包扎裂伤；未消毒就包扎仍有感染风险。"); break;
+                    case "med_vaseline": sb.AppendLine("凡士林，可以治疗冻疮，也能稍稍护住冻裂的皮肤。"); break;
+                    case "med_antipyretic": sb.AppendLine("退烧药，用于高烧；没有发烧时不要浪费。"); break;
+                    case "med_antidiarrheal": sb.AppendLine("止泻药，用于急性肠胃炎。"); break;
+                    case "med_alcohol": sb.AppendLine("医用酒精，用于给裂伤消毒；也是油灯的燃料。"); break;
+                    default: sb.AppendLine("药品。"); break;
+                }
                 sb.AppendLine("在行囊中选中后使用。");
             }
             else if (cfg.Category == ItemCategory.Tool)
@@ -721,138 +821,7 @@ namespace ConcreteWinter.Iso.Presentation
             }
         }
 
-        // ------------------------------------------------------------------ map
-
-        private void BuildMapScreen()
-        {
-            var session = _game.Session;
-            // The authored map sheet already carries its title, red seal, scale bar and
-            // compass; keep the gameplay map inside its clean centre area.
-            var paper = Panel(_overlayContent, "MapPaper", "ui_map_paper", 160f, 72f, 640f, 400f);
-            TxtAt(paper.transform, "PlaceLine", $"桥洞街 · 第 {session.Clock.Day} 天 {session.Clock.CurrentTime.Hour:00}:{session.Clock.CurrentTime.Minute:00}", 12, PaperInk, TextAnchor.MiddleLeft, 124f, 18f, 330f, 18f);
-
-            const float mapX = 140f;
-            const float mapY = 84f;
-            const float cell = 4.5f;
-            var tex = BuildMapTexture(session);
-            var mapGo = new GameObject("MapImage", typeof(RectTransform), typeof(RawImage));
-            mapGo.transform.SetParent(paper.transform, false);
-            var raw = mapGo.GetComponent<RawImage>();
-            raw.texture = tex;
-            raw.raycastTarget = false;
-            Place(raw.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(mapX, -mapY), new Vector2(session.World.Width * cell, session.World.Height * cell));
-
-            // Player marker.
-            var marker = Img(paper.transform, "Marker", "icon_location", false, false);
-            marker.color = new Color(0.78f, 0.22f, 0.15f, 1f);
-            float markX = mapX + session.PlayerGridX * cell - 7f;
-            float markY = mapY + session.PlayerGridY * cell - 7f;
-            Place(marker.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(markX, -markY), new Vector2(15f, 15f));
-
-            // Landmark labels appear only once the player has walked near them.
-            AddMapLabel(paper.transform, session, "桥洞", 9, 10, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "废品站", 17, 9, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "便利店", 36, 11, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "门卫室", 7, 29, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "面包店", 36, 31, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "药房", 60, 10, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "修理铺", 59, 30, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "公交棚", 12, 47, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "家属楼", 38, 47, mapX, mapY, cell);
-            AddMapLabel(paper.transform, session, "后巷", 34, 3, mapX, mapY, cell);
-
-            // Legend / notes in the right margin, clear of the printed compass.
-            float lx = 466f;
-            TxtAt(paper.transform, "LegendTitle", "图例", 12, PaperInk, TextAnchor.MiddleLeft, lx, 70f, 150f, 18f);
-            AddLegend(paper.transform, lx, 92f, new Color32(0xD9, 0xCF, 0xBA, 255), "已探索的雪地");
-            AddLegend(paper.transform, lx, 112f, new Color32(0x9A, 0x8D, 0x76, 255), "尚未走到（轮廓）");
-            AddLegend(paper.transform, lx, 132f, new Color32(0x58, 0x5B, 0x5E, 255), "道路");
-            AddLegend(paper.transform, lx, 152f, new Color32(0x2C, 0x27, 0x23, 255), "建筑 / 墙");
-            AddLegend(paper.transform, lx, 172f, new Color32(0xD0, 0xB5, 0x86, 255), "室内");
-            TxtAt(paper.transform, "Notes", "桥洞里有你捡来的火桶。\n便利店和药房在东边，\n老周的废品站在桥洞旁。\n南街的修理铺和公交棚\n夜里会亮灯，也可能\n已经被人搜过。", 12, PaperMuted, TextAnchor.UpperLeft, lx, 200f, 160f, 130f);
-
-            Btn(paper.transform, "Close", "收起地图  M", 430f, 348f, 130f, 30f, () => _game.ResumeGame(), 12);
-        }
-
-        private Texture2D BuildMapTexture(IsoGameSession session)
-        {
-            int w = session.World.Width;
-            int h = session.World.Height;
-            if (_mapTexture == null || _mapTexture.width != w || _mapTexture.height != h)
-            {
-                _mapTexture = new Texture2D(w, h, TextureFormat.RGBA32, false)
-                {
-                    filterMode = FilterMode.Point,
-                    wrapMode = TextureWrapMode.Clamp,
-                    name = "IsoMapTexture"
-                };
-            }
-            var pixels = new Color32[w * h];
-            for (int y = 0; y < h; y++)
-            {
-                for (int x = 0; x < w; x++)
-                {
-                    var tile = session.World.GetTile(x, y);
-                    pixels[(h - 1 - y) * w + x] = MapColor(tile, session.IsDiscovered(x, y));
-                }
-            }
-            _mapTexture.SetPixels32(pixels);
-            _mapTexture.Apply(false, false);
-            return _mapTexture;
-        }
-
-        private static Color32 MapColor(IsoTile tile, bool discovered)
-        {
-            // The whole district is sketched in sepia ("known outline") so the map is a
-            // usable navigation sheet from the first minute; walking there brightens the
-            // survey colours and reveals labels. Without this the 68x52 map would look like
-            // a tiny brown patch and hide its own scale.
-            if (!discovered)
-            {
-                if (tile.IsWall) return new Color32(0x57, 0x4B, 0x3A, 255);
-                switch (tile.Kind)
-                {
-                    case IsoTileKind.Road: return new Color32(0x7D, 0x77, 0x68, 255);
-                    case IsoTileKind.Sidewalk: return new Color32(0x98, 0x8E, 0x7B, 255);
-                    case IsoTileKind.UnderConcrete: return new Color32(0x86, 0x7B, 0x68, 255);
-                    case IsoTileKind.StoreFloor: return new Color32(0xB5, 0x9C, 0x72, 255);
-                    case IsoTileKind.HomeFloor: return new Color32(0x9C, 0x80, 0x5D, 255);
-                    case IsoTileKind.SnowDirt: return new Color32(0xC9, 0xBC, 0xA5, 255);
-                    case IsoTileKind.Ice: return new Color32(0xA8, 0xBA, 0xB8, 255);
-                    default: return new Color32(0xDC, 0xD0, 0xB9, 255);
-                }
-            }
-            if (tile.IsWall) return new Color32(0x2C, 0x27, 0x23, 255);
-            switch (tile.Kind)
-            {
-                case IsoTileKind.Road: return new Color32(0x58, 0x5B, 0x5E, 255);
-                case IsoTileKind.Sidewalk: return new Color32(0xA2, 0x99, 0x88, 255);
-                case IsoTileKind.UnderConcrete: return new Color32(0x6E, 0x65, 0x59, 255);
-                case IsoTileKind.StoreFloor: return new Color32(0xD0, 0xB5, 0x86, 255);
-                case IsoTileKind.HomeFloor: return new Color32(0x9B, 0x74, 0x51, 255);
-                case IsoTileKind.SnowDirt: return new Color32(0xC2, 0xB6, 0xA0, 255);
-                case IsoTileKind.Ice: return new Color32(0x8E, 0xAD, 0xB2, 255);
-                default: return new Color32(0xD9, 0xCF, 0xBA, 255);
-            }
-        }
-
-        private void AddMapLabel(Transform parent, IsoGameSession session, string label, int tx, int ty, float mapX, float mapY, float cell)
-        {
-            if (!session.IsDiscovered(tx, ty)) return;
-            var t = TxtAt(parent, "Label_" + label, label, 12, PaperInk, TextAnchor.MiddleCenter, mapX + tx * cell - 26f, mapY + ty * cell - 15f, 52f, 16f);
-            t.fontStyle = FontStyle.Normal;
-        }
-
-        private void AddLegend(Transform parent, float x, float y, Color32 color, string label)
-        {
-            var sw = new GameObject("Swatch", typeof(RectTransform), typeof(Image));
-            sw.transform.SetParent(parent, false);
-            var img = sw.GetComponent<Image>();
-            img.color = color;
-            img.raycastTarget = false;
-            Place(img.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(x, -y), new Vector2(12f, 12f));
-            TxtAt(parent, "Legend", label, 12, PaperMuted, TextAnchor.MiddleLeft, x + 18f, y - 2f, 160f, 18f);
-        }
+        // ------------------------------------------------------------------ map (implemented in IsoUi.Map.cs)
 
         // ------------------------------------------------------------------ rest picker
 
@@ -1000,11 +969,11 @@ namespace ConcreteWinter.Iso.Presentation
         private void BuildDeath()
         {
             var panel = Panel(_overlayContent, "DeathPanel", "ui_panel_dark", 200f, 140f, 560f, 250f);
-            TxtAt(panel.transform, "Title", "寒夜没有放过你", 24, Red, TextAnchor.MiddleCenter, 20f, 28f, 520f, 36f);
+            TxtAt(panel.transform, "Title", "你没能熬过去", 24, Red, TextAnchor.MiddleCenter, 20f, 28f, 520f, 36f);
             string reason = _game.Session?.Survival.DeathReason;
             if (string.IsNullOrEmpty(reason)) reason = "风带走了最后一点体温。";
             TxtAt(panel.transform, "Reason", reason, 12, Bone, TextAnchor.UpperCenter, 40f, 82f, 480f, 90f);
-            Btn(panel.transform, "Retry", "再试一次", 58f, 184f, 200f, 38f, () => _game.StartNewGame(), 12, true, AmberBright);
+            Btn(panel.transform, "Retry", "重新开始", 58f, 184f, 200f, 38f, () => _game.StartNewGame(), 12, true, AmberBright);
             Btn(panel.transform, "Title", "回到标题", 302f, 184f, 200f, 38f, () => _game.ReturnToTitle(), 12);
         }
     }

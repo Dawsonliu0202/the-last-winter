@@ -115,13 +115,21 @@ namespace ConcreteWinter.Core.Simulation
 
         public ShelterPartType PartType => ShelterPartType.WindbreakWall;
         public int Tier => WindbreakTier;
-        public float WindBlockBonus => WindbreakTier switch
+        public float WindBlockBonus
         {
-            1 => 0.40f,
-            2 => 0.75f,
-            3 => 0.95f,
-            _ => SiteType == ShelterSiteType.AtmKiosk || SiteType == ShelterSiteType.GuardBooth || SiteType == ShelterSiteType.RuinEnclosedRoom ? 0.85f : 0.10f
-        };
+            get
+            {
+                float built = WindbreakTier switch
+                {
+                    1 => 0.40f,
+                    2 => 0.75f,
+                    3 => 0.95f,
+                    _ => 0f
+                };
+                float siteBase = SiteType == ShelterSiteType.AtmKiosk || SiteType == ShelterSiteType.GuardBooth || SiteType == ShelterSiteType.RuinEnclosedRoom ? 0.85f : 0.10f;
+                return Math.Max(siteBase, built);
+            }
+        }
 
         public List<InventoryItemEntry> StorageItems { get; } = new List<InventoryItemEntry>();
 

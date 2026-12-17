@@ -24,14 +24,22 @@ namespace ConcreteWinter.Iso.Presentation
         ItemPicker,
         Dialogue,
         Resting,
-        Death
+        Death,
+        Craft,
+        Trade,
+        Journal,
+        StoryEvent,
+        Ending,
+        Shelter,
+        SaveSlots,
+        NewGameConfig
     }
 
     /// <summary>
     /// Scene controller for the new 2D isometric game: owns the pure-C# session,
     /// screen/input state machine, camera framing and the thin presentation adapters.
     /// </summary>
-    public sealed class IsoGame : MonoBehaviour
+    public sealed partial class IsoGame : MonoBehaviour
     {
         public enum PickerMode
         {
@@ -48,6 +56,7 @@ namespace ConcreteWinter.Iso.Presentation
         public IsoUi Ui { get; private set; }
         public IsoAudioDirector Audio { get; private set; }
         public Camera MainCamera { get; private set; }
+        public IConfigRepository Configs => _configs;
         public bool HandLightOn { get; private set; }
         public bool WorldInputEnabled => Screen == IsoScreen.Playing && Ui != null && !Ui.ContextMenuOpen;
 
@@ -85,12 +94,6 @@ namespace ConcreteWinter.Iso.Presentation
                 return;
             }
 
-            EnsureCamera();
-            EnsureEventSystem();
-            _ready = true;
-            BuildPresentationObjects();
-            EnterTitle();
-
             string qaDir = null;
             foreach (string arg in Environment.GetCommandLineArgs())
             {
@@ -100,6 +103,14 @@ namespace ConcreteWinter.Iso.Presentation
                     break;
                 }
             }
+
+            EnsureCamera();
+            EnsureEventSystem();
+            InitializePersistence(qaDir);
+            _ready = true;
+            BuildPresentationObjects();
+            EnterTitle();
+
             if (!string.IsNullOrEmpty(qaDir))
             {
                 gameObject.AddComponent<IsoQaDriver>().Begin(this, qaDir);
@@ -199,6 +210,14 @@ namespace ConcreteWinter.Iso.Presentation
         {
             Session = session;
             Session.Toast += OnSessionToast;
+            Session.StoryEventTriggered += OnStoryEventTriggered;
+            Session.EndingReached += OnEndingReached;
+            Session.FloorChanged += OnFloorChanged;
+            Session.MorningArrived += OnMorningArrived;
+            _pendingStoryPrompt = null;
+            _pendingEnding = null;
+            _tradeEntity = null;
+            _shelterBed = null;
             HandLightOn = false;
             _activeContainer = null;
             _restBed = null;
@@ -239,6 +258,10 @@ namespace ConcreteWinter.Iso.Presentation
         {
             if (Session == null) return;
             Session.Toast -= OnSessionToast;
+            Session.StoryEventTriggered -= OnStoryEventTriggered;
+            Session.EndingReached -= OnEndingReached;
+            Session.FloorChanged -= OnFloorChanged;
+            Session.MorningArrived -= OnMorningArrived;
             Session.Dispose();
             Session = null;
         }
@@ -257,9 +280,15 @@ namespace ConcreteWinter.Iso.Presentation
             if (Screen == IsoScreen.Playing && Session != null)
             {
                 Session.Tick(Time.deltaTime);
+                HandLightOn = Session.Survival.LightActive;
                 if (!Session.Survival.IsAlive)
                 {
-                    EnterDeath();
+                    if (Session.HasReachedEnding) ShowEnding();
+                    else EnterDeath();
+                }
+                else
+                {
+                    TryShowPendingStoryOrEnding();
                 }
             }
 
@@ -285,13 +314,25 @@ namespace ConcreteWinter.Iso.Presentation
                     case IsoScreen.Playing: OpenPauseFromPlaying(); return;
                     case IsoScreen.Pause: ResumeGame(); return;
                     case IsoScreen.Settings: CloseSettings(); return;
+                    case IsoScreen.SaveSlots:
+                    case IsoScreen.NewGameConfig:
+                        ReturnToTitleFromSubmenu();
+                        return;
                     case IsoScreen.Inventory:
                     case IsoScreen.Container:
                     case IsoScreen.Map:
                     case IsoScreen.RestPicker:
                     case IsoScreen.ItemPicker:
                     case IsoScreen.Dialogue:
+                    case IsoScreen.Craft:
+                    case IsoScreen.Trade:
+                    case IsoScreen.Journal:
+                    case IsoScreen.Shelter:
                         ResumeGame();
+                        return;
+                    case IsoScreen.StoryEvent:
+                    case IsoScreen.Ending:
+                    case IsoScreen.Death:
                         return;
                 }
                 return;
@@ -315,6 +356,43 @@ namespace ConcreteWinter.Iso.Presentation
             {
                 ToggleHandLight();
             }
+
+            if (kb.qKey.wasPressedThisFrame && Screen == IsoScreen.Playing)
+            {
+                var result = Session.ToggleMask();
+                PlaySfx("cloth");
+                if (!result.Success) PushToast(result.Message, true);
+            }
+
+            if (kb.cKey.wasPressedThisFrame && Screen == IsoScreen.Playing)
+            {
+                Session.ToggleCrouch();
+            }
+
+            if (kb.xKey.wasPressedThisFrame && Screen == IsoScreen.Playing)
+            {
+                var swing = Session.SwingAxe(kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed);
+                PlaySfx(swing.Success ? "chop_wood" : "ui_error");
+                if (!swing.Success) PushToast(swing.Message, true);
+            }
+
+            if (kb.jKey.wasPressedThisFrame)
+            {
+                if (Screen == IsoScreen.Playing) OpenJournal();
+                else if (Screen == IsoScreen.Journal) ResumeGame();
+            }
+
+            if (kb.bKey.wasPressedThisFrame)
+            {
+                if (Screen == IsoScreen.Playing) OpenCraft();
+                else if (Screen == IsoScreen.Craft) ResumeGame();
+            }
+
+            if (kb.gKey.wasPressedThisFrame && Screen == IsoScreen.Playing)
+            {
+                var result = Session.ToggleBegging();
+                if (!result.Success) PushToast(result.Message, true);
+            }
         }
 
         // ------------------------------------------------------------------ screen transitions
@@ -322,21 +400,17 @@ namespace ConcreteWinter.Iso.Presentation
         public void StartNewGame()
         {
             if (!_ready) return;
-            PlayUi("ui_open");
-            var old = Session;
-            DisposeSession();
-            var session = new IsoGameSession(_configs.Tables, titlePreview: false);
-            BindSession(session, title: false);
-            Screen = IsoScreen.Playing;
-            Ui.ShowGameplay(true);
-            SnapsCameraToPlayer();
-            session.Notify("天快黑了。桥洞里只有一堆没点着的火桶。", warning: false);
+            var cfg = IsoRunConfig.Create(_configs?.Tables?.DifficultyPresets, DifficultyPreset.Standard,
+                UnityEngine.Random.Range(100000, 9999999), endless: false, ironman: false);
+            StartConfiguredNewGame($"灰港第 {ListSaveSlots().Count + 1} 号档案", cfg);
         }
 
         public void ReturnToTitle()
         {
             if (!_ready) return;
             PlayUi("ui_close");
+            ActiveSlotMeta = null;
+            _confirmExitWithoutSave = false;
             DisposeSession();
             var preview = new IsoGameSession(_configs.Tables, titlePreview: true);
             BindSession(preview, title: true);
@@ -360,6 +434,7 @@ namespace ConcreteWinter.Iso.Presentation
             if (Screen != IsoScreen.Playing) return;
             PlayUi("ui_open");
             SetHoverCursor(false);
+            _confirmExitWithoutSave = false;
             Screen = IsoScreen.Pause;
             Ui.ShowPause();
         }
@@ -371,6 +446,7 @@ namespace ConcreteWinter.Iso.Presentation
             Screen = IsoScreen.Playing;
             Ui.ShowGameplay(false);
             SetHoverCursor(false);
+            TryShowPendingStoryOrEnding();
         }
 
         public void OpenInventory()
@@ -461,6 +537,7 @@ namespace ConcreteWinter.Iso.Presentation
         private void EnterDeath()
         {
             if (Screen == IsoScreen.Death) return;
+            SealIronmanOnDeathIfNeeded();
             Screen = IsoScreen.Death;
             SetHoverCursor(false);
             Ui.ShowDeath();
@@ -523,7 +600,12 @@ namespace ConcreteWinter.Iso.Presentation
                     OpenItemPicker(entity, PickerMode.Feed);
                     break;
                 case IsoActionType.OpenTrade:
-                    PushToast("老周今天不收东西。", true);
+                    PlayUi("ui_open");
+                    OpenTrade(entity);
+                    break;
+                case IsoActionType.OpenShelter:
+                    PlayUi("ui_open");
+                    OpenShelter(entity);
                     break;
             }
         }
@@ -554,13 +636,15 @@ namespace ConcreteWinter.Iso.Presentation
             Ui.SetHudVisible(true);
             if (!Session.Survival.IsAlive)
             {
-                EnterDeath();
+                if (Session.HasReachedEnding) ShowEnding();
+                else EnterDeath();
                 yield break;
             }
             // If the cold woke the player early there is no silent success; the toast is
             // already queued by the session and the HUD is visible again.
             Screen = IsoScreen.Playing;
             Ui.ShowGameplay(false);
+            TryShowPendingStoryOrEnding();
         }
 
         private IEnumerator FadeTo(float target, float duration)
@@ -605,17 +689,13 @@ namespace ConcreteWinter.Iso.Presentation
         public void ToggleHandLight()
         {
             if (Screen != IsoScreen.Playing || Session == null) return;
-            bool hasSource = Session.Inventory.HasItem("tool_lighter", 1) ||
-                             Session.Inventory.HasItem("tool_flashlight", 1) ||
-                             Session.Inventory.HasItem("tool_oil_lamp", 1);
-            if (!hasSource)
+            var result = Session.ToggleLight();
+            HandLightOn = Session.Survival.LightActive;
+            if (!result.Success)
             {
-                PushToast("身上没有能照明的东西。", true);
                 PlaySfx("ui_error");
                 return;
             }
-            HandLightOn = !HandLightOn;
-            Session.Survival.LightActive = HandLightOn;
             PlayUi("ui_confirm");
         }
 
@@ -723,8 +803,10 @@ namespace ConcreteWinter.Iso.Presentation
 
         private Vector3 TitleCameraTarget()
         {
-            var p = IsoMath.GridToWorld(9.8f, 11.0f);
-            return new Vector3(p.x, p.y + 0.7f, -10f);
+            // Place the lit overpass fire barrel (StartGridX+2, StartGridY-2) cleanly in the right half,
+            // unobstructed by the left-aligned title menu panel.
+            var p = IsoMath.GridToWorld(IsoSliceWorldBuilder.StartGridX - 2.5f, IsoSliceWorldBuilder.StartGridY + 1.5f);
+            return new Vector3(p.x, p.y + 0.6f, -10f);
         }
 
         private Vector3 PlayerCameraTarget()
@@ -741,9 +823,11 @@ namespace ConcreteWinter.Iso.Presentation
             float halfW = halfH * MainCamera.aspect;
             // World extents of all tile centres (the visual map is one tile larger on
             // each side because sprites have extent around their centres).
-            float minX = -(IsoSliceWorldBuilder.Height - 1) - 1f;
-            float maxX = (IsoSliceWorldBuilder.Width - 1) + 1f;
-            float minY = -((IsoSliceWorldBuilder.Width - 1) + (IsoSliceWorldBuilder.Height - 1)) * 0.5f - 1f;
+            int worldW = Session != null ? Session.World.Width : IsoSliceWorldBuilder.Width;
+            int worldH = Session != null ? Session.World.Height : IsoSliceWorldBuilder.Height;
+            float minX = -(worldH - 1) - 1f;
+            float maxX = (worldW - 1) + 1f;
+            float minY = -((worldW - 1) + (worldH - 1)) * 0.5f - 1f;
             float maxY = 1f;
             float x = maxX - minX > halfW * 2f ? Mathf.Clamp(pos.x, minX + halfW, maxX - halfW) : (minX + maxX) * 0.5f;
             float y = maxY - minY > halfH * 2f ? Mathf.Clamp(pos.y, minY + halfH, maxY - halfH) : (minY + maxY) * 0.5f;

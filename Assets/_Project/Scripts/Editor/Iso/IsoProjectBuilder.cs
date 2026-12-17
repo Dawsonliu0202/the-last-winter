@@ -104,12 +104,15 @@ namespace ConcreteWinter.Iso.Editor
 
             CollectSprites(IsoArtImportSettings.WorldDir, world);
             CollectSprites(IsoArtImportSettings.UiDir, ui);
-            foreach (string sheet in new[] { "hero_sheet", "laozhou_sheet", "dog_sheet" })
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { IsoArtImportSettings.WorldDir }))
             {
-                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(IsoArtImportSettings.WorldDir + "/" + sheet + ".png");
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string fileName = Path.GetFileNameWithoutExtension(path);
+                if (!fileName.EndsWith("_sheet", StringComparison.OrdinalIgnoreCase)) continue;
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
                 if (tex != null) sheets.Add(tex);
-                else Debug.LogWarning("[Iso] Character sheet missing: " + sheet);
             }
+            sheets.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
             if (AssetDatabase.IsValidFolder(IsoArtImportSettings.AudioDir))
             {
                 foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { IsoArtImportSettings.AudioDir }))

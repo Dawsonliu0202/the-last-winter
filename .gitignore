@@ -42,3 +42,7 @@ sysinfo.txt
 *.app
 .DS_Store
 Thumbs.db
+
+# Python bytecode cache
+__pycache__/
+*.pyc

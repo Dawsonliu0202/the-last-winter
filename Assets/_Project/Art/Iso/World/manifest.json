@@ -92,7 +92,7 @@
       "TEAL_D": "#1f3134",
       "TEAL": "#35575a"
     },
-    "unique_rgb_colours_in_pack": 62,
+    "unique_rgb_colours_in_pack": 78,
     "note": "All non-FX pixels use palette colours with binary alpha; FX glows/smoke use palette colours with quantised alpha."
   },
   "conventions": {
@@ -137,13 +137,13 @@
     "fx": "fx_glow.png and fx_smoke_puff.png are the only semi-transparent files (alpha blended / dithered)."
   },
   "summary": {
-    "png_file_count": 89,
-    "tile_count": 21,
+    "png_file_count": 138,
+    "tile_count": 31,
     "ground_tile_count": 16,
-    "roof_tile_count": 5,
-    "wall_block_count": 11,
+    "roof_tile_count": 15,
+    "wall_block_count": 46,
     "door_block_count": 3,
-    "prop_count": 43,
+    "prop_count": 47,
     "flame_frame_count": 4,
     "fx_count": 4,
     "character_sheet_count": 3,
@@ -182,7 +182,11 @@
       "prop_roof_vent.png",
       "prop_roof_chimney.png",
       "prop_roof_ac.png",
-      "prop_roof_watertank.png"
+      "prop_roof_watertank.png",
+      "prop_atm_kiosk.png",
+      "prop_trash_bin.png",
+      "prop_circus_arch.png",
+      "prop_ferris_wheel.png"
     ]
   },
   "preview": {
@@ -547,6 +551,176 @@
       "blocking": false,
       "transparent_background": true,
       "notes": "Smooth dark tar-paper roof: rolled laps along v, a newer rectangular repair patch, sparse grit, snow lines on the laps and soft snow patches (~30% snow)."
+    },
+    {
+      "file": "tile_roof_home_b.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof variant for tile_roof_home: mirrored pattern phase plus a calm snow patch / missing shingle."
+    },
+    {
+      "file": "tile_roof_edge_home.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof edge/parapet trim for tile_roof_home: raised concrete rim with snow, used on footprint border cells."
+    },
+    {
+      "file": "tile_roof_store_b.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof variant for tile_roof_store: mirrored pattern phase plus a calm snow patch / missing shingle."
+    },
+    {
+      "file": "tile_roof_edge_store.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof edge/parapet trim for tile_roof_store: raised concrete rim with snow, used on footprint border cells."
+    },
+    {
+      "file": "tile_roof_rust_b.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof variant for tile_roof_rust: mirrored pattern phase plus a calm snow patch / missing shingle."
+    },
+    {
+      "file": "tile_roof_edge_rust.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof edge/parapet trim for tile_roof_rust: raised concrete rim with snow, used on footprint border cells."
+    },
+    {
+      "file": "tile_roof_tar_b.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof variant for tile_roof_tar: mirrored pattern phase plus a calm snow patch / missing shingle."
+    },
+    {
+      "file": "tile_roof_edge_tar.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof edge/parapet trim for tile_roof_tar: raised concrete rim with snow, used on footprint border cells."
+    },
+    {
+      "file": "tile_roof_snow_b.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof variant for tile_roof_snow: mirrored pattern phase plus a calm snow patch / missing shingle."
+    },
+    {
+      "file": "tile_roof_edge_snow.png",
+      "type": "roof_tile",
+      "category": "roof",
+      "size": [
+        64,
+        32
+      ],
+      "diamond": "64x32 isometric 2:1 pixel staircase, opaque interior, transparent corners",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": false,
+      "transparent_background": true,
+      "notes": "Roof edge/parapet trim for tile_roof_snow: raised concrete rim with snow, used on footprint border cells."
     },
     {
       "file": "wall_brick_a.png",
@@ -1317,6 +1491,1931 @@
       "blocking": true,
       "transparent_background": true,
       "notes": "Riveted steel service door: barred window, hazard chevrons, lever handle, label plate, diagonal brace and rust streaks."
+    },
+    {
+      "file": "wall_base_concrete_a.png",
+      "type": "wall_block",
+      "category": "concrete",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain concrete wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_concrete_b.png",
+      "type": "wall_block",
+      "category": "concrete",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain concrete wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_brick_a.png",
+      "type": "wall_block",
+      "category": "brick",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain brick wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_brick_b.png",
+      "type": "wall_block",
+      "category": "brick",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain brick wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_plaster_a.png",
+      "type": "wall_block",
+      "category": "plaster",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain plaster wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_plaster_b.png",
+      "type": "wall_block",
+      "category": "plaster",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain plaster wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_siding_a.png",
+      "type": "wall_block",
+      "category": "siding",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain siding wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_siding_b.png",
+      "type": "wall_block",
+      "category": "siding",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain siding wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_tile_a.png",
+      "type": "wall_block",
+      "category": "tile",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain tile wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_tile_b.png",
+      "type": "wall_block",
+      "category": "tile",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain tile wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_rust_a.png",
+      "type": "wall_block",
+      "category": "rust",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain rust wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_base_rust_b.png",
+      "type": "wall_block",
+      "category": "rust",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Plain rust wall surface: material texture, thin snow cap and a thin foot drift only. No windows, no signs, no text, no large damage - details are separate wall_det_* overlays."
+    },
+    {
+      "file": "wall_int_plaster.png",
+      "type": "wall_block",
+      "category": "interior",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Interior lime-plaster wall: no snow, no windows; dark cut-section top face and a wall-foot contact shadow."
+    },
+    {
+      "file": "wall_int_panel.png",
+      "type": "wall_block",
+      "category": "interior",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Interior plywood/board cladding with a chair rail; no snow, no windows; dark cut-section top face."
+    },
+    {
+      "file": "wall_int_tile.png",
+      "type": "wall_block",
+      "category": "interior",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Interior small ceramic tile (kitchen/utility); no snow, no windows; dark cut-section top face."
+    },
+    {
+      "file": "wall_int_concrete.png",
+      "type": "wall_block",
+      "category": "interior",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Interior bare concrete (warehouse/stairwell); no snow, no windows; dark cut-section top face."
+    },
+    {
+      "file": "wall_det_window_lit.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "lit window with snow ledge and warm light spill (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_window_cold.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "cold frosted window with snow ledge and icicles (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_window_board.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "boarded-up window with snow ledge (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_shutter.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "closed roller shutter with rails, housing and padlock (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_crack.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "hairline structural crack (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_stain.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "vertical damp stain bleeding down from the cap (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_pipe.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "bracketed metal drainpipe with rust (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_vent.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "wall-mounted louvred vent / AC box (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_cornice.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "snow cornice under the cap with icicles (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_graffiti.png",
+      "type": "wall_block",
+      "category": "detail",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "faded spray-paint tag with drips (transparent overlay, place on any wall_base_*)"
+    },
+    {
+      "file": "wall_det_sign_store.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a store: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_pharmacy.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a pharmacy: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_bank.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a bank: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_mall.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a mall: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_residence.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a residence: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_repair.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a repair: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_bakery.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a bakery: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_park.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a park: icon + short sign text. Place beside a door only; never in runs."
+    },
+    {
+      "file": "wall_det_sign_zoo.png",
+      "type": "wall_block",
+      "category": "fascia",
+      "size": [
+        64,
+        104
+      ],
+      "top_cap": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_y": [
+          0,
+          31
+        ],
+        "unity_y_up": [
+          72,
+          103
+        ]
+      },
+      "faces": {
+        "height_px": 72,
+        "left_face": "SW-facing, image columns 0..31",
+        "right_face": "SE-facing, image columns 32..63",
+        "shading": "left face lit, right face palette-darkened"
+      },
+      "base_footprint": {
+        "diamond_size": [
+          64,
+          32
+        ],
+        "image_rows": [
+          72,
+          103
+        ],
+        "base_tip_image_px": [
+          32,
+          103
+        ],
+        "base_tip_unity": [
+          32,
+          0
+        ]
+      },
+      "grid_placement": "Place the block's top-left so its top cap occupies the 64x32 tile at 72 px height above the base footprint; image top-left = tile top-left - (0, 72).",
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "transparent_background": true,
+      "notes": "Shop fascia light box for a zoo: icon + short sign text. Place beside a door only; never in runs."
     },
     {
       "file": "prop_fire_barrel.png",
@@ -2285,6 +4384,94 @@
       "notes": "Dark green / cream striped market awning with scalloped valance, metal posts and brackets, snow ridge and icicles. 80x52, bottom-centre anchor; overhead canopy, intended non-blocking between the posts."
     },
     {
+      "file": "prop_atm_kiosk.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        80,
+        112
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        40,
+        111
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Bank ATM alcove: concrete plinth, dark steel housing, glowing amber screen with pixel text rows, keypad, card slot and cash tray, snow cap on the top, rust streaks and a snow drift at the foot. 80x112, bottom-centre anchor."
+    },
+    {
+      "file": "prop_trash_bin.png",
+      "type": "prop",
+      "category": "container",
+      "size": [
+        64,
+        72
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        32,
+        71
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Municipal ribbed steel trash bin: horizontal hoops, side handle, lid knocked askew with a black liner bag spilling over the rim, rust at the base and a thin snow crust on the lid. 64x72, bottom-centre anchor."
+    },
+    {
+      "file": "prop_circus_arch.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        192,
+        160
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        96,
+        159
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Ruined fairground circus arch: stepped pixel arch in faded red/cream stripes, a row of dead and surviving bulbs along the crown, flaking paint, torn banner stubs, snow piled on the arch and ground, rusted iron feet. 192x160, bottom-centre anchor; the 3x2 footprint posts block."
+    },
+    {
+      "file": "prop_ferris_wheel.png",
+      "type": "prop",
+      "category": "structure",
+      "size": [
+        192,
+        192
+      ],
+      "footprint_tiles": [
+        3,
+        3
+      ],
+      "blocking": true,
+      "anchor": "bottom-center",
+      "anchor_px": [
+        96,
+        191
+      ],
+      "anchor_space": "image pixels, top-left origin; Unity pivot = (0.5, 0.0) of the sprite rect",
+      "transparent_background": true,
+      "notes": "Abandoned ferris wheel: twin rims with 12 spokes, gondolas (one missing, one hanging askew), central hub, A-frame legs on a concrete base, snow on the cross beams and gondola roofs, oxide blooms. 192x192, bottom-centre anchor; the base blocks."
+    },
+    {
       "file": "prop_fire_flame_0.png",
       "type": "prop_fx_frame",
       "category": "fire_animation",
@@ -2817,7 +5004,159 @@
   ],
   "external_files": [
     {
+      "file": "guard_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "laolang_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "passerby_a_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "passerby_b_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "passerby_c_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_alert_bells.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_bear_sign.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_bed_foam.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_bed_wood.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_bush_snow.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_chimney_stove.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_coal_pile.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_dead_tree.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_glass_shards.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_guard.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_laolang.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_legacy_corpse.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_memory_clue.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_passerby_a.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_passerby_b.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_passerby_c.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_radio_prop.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_rail_car.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_reed_clump.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_rolling_shutter.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_shop_counter.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_storage_crate.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_subway_canopy.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_thug.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_tree_stump.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_twigs.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_windbreak_wall.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_wood_furniture.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_zone_signpost.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "prop_zoo_gate.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "thug_sheet.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
       "file": "tile_bg_snowfield.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "tile_rail_track.png",
+      "note": "Present in this folder but not generated or managed by the IsoWorld pack."
+    },
+    {
+      "file": "tile_wood_deck.png",
       "note": "Present in this folder but not generated or managed by the IsoWorld pack."
     }
   ]

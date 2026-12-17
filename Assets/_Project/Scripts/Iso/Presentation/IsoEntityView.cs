@@ -16,6 +16,14 @@ namespace ConcreteWinter.Iso.Presentation
         public bool IsCharacter { get; private set; }
 
         private IsoAssetLibrary _library;
+        private Sprite[,] _charFrames;
+        private int _charIdleCol = 6;
+        private int _charWalkFrames = 6;
+        private int _facingRow;
+        private float _walkAnimTimer;
+        private float _lastEntityX;
+        private float _lastEntityY;
+        private Vector3 _visualPos;
         private SpriteRenderer _flame;
         private Sprite[] _flameFrames;
         private int _flameFrame;
@@ -34,7 +42,10 @@ namespace ConcreteWinter.Iso.Presentation
             Renderer.sprite = ResolveSprite(entity, library);
             Renderer.sortingOrder = sortingOrder;
             Renderer.color = Color.white;
-            transform.position = IsoWorldView.EntityBasePosition(entity);
+            _lastEntityX = entity.X;
+            _lastEntityY = entity.Y;
+            _visualPos = IsoWorldView.EntityBasePosition(entity);
+            transform.position = _visualPos;
 
             if (entity.IsInteractive)
             {
@@ -77,22 +88,109 @@ namespace ConcreteWinter.Iso.Presentation
             if (entity.Kind == IsoEntityKind.Npc)
             {
                 IsCharacter = true;
-                var tex = library.Sheet("laozhou_sheet");
-                var frames = IsoSpriteSheets.Slice("laozhou", tex, 8, 8, 64, 80, new Vector2(0.5f, 0f));
-                if (frames != null) return frames[0, 6];
+                string sheetKey = ResolveNpcSheetKey(entity.ArtKey);
+                var tex = library.Sheet(sheetKey);
+                if (tex != null)
+                {
+                    _charFrames = IsoSpriteSheets.Slice(sheetKey, tex, 8, 8, 64, 80, new Vector2(0.5f, 0f));
+                    _charIdleCol = 6;
+                    _charWalkFrames = 6;
+                    if (_charFrames != null) return _charFrames[0, _charIdleCol];
+                }
+                if (!string.IsNullOrEmpty(entity.ArtKey) && library.HasWorld(entity.ArtKey))
+                {
+                    return library.World(entity.ArtKey);
+                }
             }
             if (entity.Kind == IsoEntityKind.Dog)
             {
                 IsCharacter = true;
                 var tex = library.Sheet("dog_sheet");
-                var frames = IsoSpriteSheets.Slice("dog", tex, 8, 8, 48, 40, new Vector2(0.5f, 0f));
-                if (frames != null) return frames[0, 4];
+                _charFrames = IsoSpriteSheets.Slice("dog", tex, 8, 8, 48, 40, new Vector2(0.5f, 0f));
+                _charIdleCol = 4;
+                _charWalkFrames = 4;
+                if (_charFrames != null) return _charFrames[0, _charIdleCol];
             }
             if (entity.Kind == IsoEntityKind.Pickup && entity.Pickup != null)
             {
                 return library.ItemWorldSprite(entity.Pickup.ItemId);
             }
             return library.World(entity.ArtKey);
+        }
+
+        private static string ResolveNpcSheetKey(string artKey)
+        {
+            switch (artKey)
+            {
+                case "prop_guard":
+                case "char_guard":
+                    return "guard_sheet";
+                case "prop_thug":
+                case "char_thug":
+                    return "thug_sheet";
+                case "prop_passerby_a":
+                case "char_passerby_a":
+                    return "passerby_a_sheet";
+                case "prop_passerby_b":
+                case "char_passerby_b":
+                    return "passerby_b_sheet";
+                case "prop_passerby_c":
+                case "char_passerby_c":
+                    return "passerby_c_sheet";
+                case "prop_laolang":
+                case "char_laolang":
+                    return "laolang_sheet";
+                default:
+                    return "laozhou_sheet";
+            }
+        }
+
+        /// <summary>AI actors move inside the session; smoothly interpolate position and animate facing.</summary>
+        public void SyncPosition()
+        {
+            if (Entity == null) return;
+            Vector3 targetPos = IsoWorldView.EntityBasePosition(Entity);
+            if (IsCharacter)
+            {
+                float dGridX = Entity.X - _lastEntityX;
+                float dGridY = Entity.Y - _lastEntityY;
+                if (dGridX * dGridX + dGridY * dGridY > 0.0004f)
+                {
+                    Vector2 screenDir = IsoMath.ScreenDirectionFromGrid(dGridX, dGridY);
+                    _facingRow = IsoMath.FacingRow(screenDir);
+                    _lastEntityX = Entity.X;
+                    _lastEntityY = Entity.Y;
+                }
+
+                float dist = Vector3.Distance(_visualPos, targetPos);
+                if (dist > 4f)
+                {
+                    _visualPos = targetPos;
+                }
+                else if (dist > 0.01f)
+                {
+                    _visualPos = Vector3.MoveTowards(_visualPos, targetPos, Mathf.Max(2.2f, dist * 3.5f) * Time.deltaTime);
+                    _walkAnimTimer += Time.deltaTime * 8f;
+                    if (_charFrames != null && Renderer != null)
+                    {
+                        Renderer.sprite = _charFrames[_facingRow, ((int)_walkAnimTimer) % _charWalkFrames];
+                    }
+                }
+                else
+                {
+                    _visualPos = targetPos;
+                    if (_charFrames != null && Renderer != null)
+                    {
+                        Renderer.sprite = _charFrames[_facingRow, _charIdleCol];
+                    }
+                }
+                transform.position = _visualPos;
+            }
+            else
+            {
+                transform.position = targetPos;
+            }
+            if (Renderer != null) Renderer.sortingOrder = IsoWorldView.EntitySortOrder(Entity);
         }
 
         public void TickVisuals(bool highlighted)
@@ -133,6 +231,11 @@ namespace ConcreteWinter.Iso.Presentation
             {
                 // Slightly desaturated once rummaged through.
                 target = new Color(0.84f, 0.86f, 0.86f, 1f);
+            }
+            else if (Entity.Node != null && Entity.Node.IsDepleted)
+            {
+                // Depleted resources stay visible so respawn is legible, but dim down.
+                target = new Color(0.54f, 0.56f, 0.55f, 0.42f);
             }
 
             if (_highlighted)

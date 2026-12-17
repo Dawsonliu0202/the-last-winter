@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using ConcreteWinter.Core.Contracts;
+using ConcreteWinter.Core.Simulation;
 
 namespace ConcreteWinter.Iso.Core
 {
@@ -68,7 +70,8 @@ namespace ConcreteWinter.Iso.Core
         Dialogue = 4,
         OpenFeedPicker = 5,
         OpenCookPicker = 6,
-        OpenTrade = 7
+        OpenTrade = 7,
+        OpenShelter = 8
     }
 
     public static class IsoActionIds
@@ -87,6 +90,16 @@ namespace ConcreteWinter.Iso.Core
         public const string Trade = "trade";
         public const string Feed = "feed";
         public const string Pet = "pet";
+        public const string Chop = "chop";
+        public const string ChopHeavy = "chop_heavy";
+        public const string BreachNode = "breach_node";
+        public const string BreachNodeHeavy = "breach_node_heavy";
+        public const string SearchNode = "search_node";
+        public const string ReadClue = "read_clue";
+        public const string DryCoat = "dry_coat";
+        public const string RepairCoat = "repair_coat";
+        public const string Shelter = "shelter";
+        public const string UseStairs = "use_stairs";
     }
 
     public sealed class IsoActionOption
@@ -120,6 +133,14 @@ namespace ConcreteWinter.Iso.Core
         public bool IsOpen { get; set; }
         public bool IsLocked { get; set; }
         public bool Breakable { get; set; } = true;
+        /// <summary>
+        /// Tool required to force this door. Empty means the fire axe. Used to build regional
+        /// soft locks (a shutter wired shut needs the wire hook, not the axe) so the player
+        /// cannot walk the whole city on day one.
+        /// </summary>
+        public string RequiredItemId { get; set; } = string.Empty;
+        /// <summary>Player-facing reason shown when the required tool is missing.</summary>
+        public string NoToolMessage { get; set; } = string.Empty;
         public string SoundOpen { get; set; } = "door_open";
         public string SoundClose { get; set; } = "door_close";
         public string SoundLocked { get; set; } = "door_locked";
@@ -138,6 +159,7 @@ namespace ConcreteWinter.Iso.Core
         public float FuelMinutes { get; set; }
         public bool IsLit { get; set; }
         public float LastFuelHeatBonusC { get; set; } = 22f;
+        public int SmokeLevel { get; set; }
         public string CookMessage { get; set; } = string.Empty;
     }
 
@@ -166,6 +188,23 @@ namespace ConcreteWinter.Iso.Core
         public int FeedCount { get; set; }
         public bool IsTrusted { get; set; }
         public string[] Lines { get; set; } = Array.Empty<string>();
+    }
+
+    public enum IsoStairsTarget
+    {
+        PharmacySecondFloor = 1,
+        GroundFloor = 0
+    }
+
+    public sealed class IsoStairsState
+    {
+        public string Label { get; set; } = "上楼";
+        public IsoStairsTarget Target { get; set; } = IsoStairsTarget.PharmacySecondFloor;
+        /// <summary>Generic floor id used by multi-building multi-floor worlds. When empty, falls back to Target.</summary>
+        public string TargetFloorId { get; set; } = string.Empty;
+        public string TravelMessage { get; set; } = string.Empty;
+        public float TargetX { get; set; }
+        public float TargetY { get; set; }
     }
 
     /// <summary>
@@ -205,10 +244,17 @@ namespace ConcreteWinter.Iso.Core
         public IsoPickupState Pickup { get; set; }
         public IsoNpcState Npc { get; set; }
         public IsoDogState Dog { get; set; }
+        /// <summary>A counter or trader can carry a shop capability independently of a container.</summary>
+        public IsoShopState Shop { get; set; }
+        /// <summary>Resource/chop/breach capability. Reuses the tested WorldNodeState rules instead of
+        /// maintaining a second implementation of health, loot and breach state.</summary>
+        public WorldNodeState Node { get; set; }
+        public IsoStairsState Stairs { get; set; }
 
         public bool IsInteractive =>
             Door != null || Container != null || Stove != null || Bed != null ||
-            Pickup != null || Npc != null || Dog != null;
+            Pickup != null || Npc != null || Dog != null || Shop != null || Stairs != null ||
+            (Node != null && Node.Kind != WorldNodeKind.GlassShards);
 
         public bool BlocksNow
         {
@@ -256,6 +302,12 @@ namespace ConcreteWinter.Iso.Core
     {
         public string Id { get; set; } = string.Empty;
         public string DisplayName { get; set; } = string.Empty;
+        /// <summary>
+        /// Building use program (store / pharmacy / bank / mall / residence / repair /
+        /// bakery / park / zoo / industrial / ruin). Drives the facade identity kit:
+        /// entrance fascia sign, awning and themed props.
+        /// </summary>
+        public string FacadeProgram { get; set; } = string.Empty;
         public int MinX { get; set; }
         public int MinY { get; set; }
         public int MaxX { get; set; }
@@ -264,6 +316,11 @@ namespace ConcreteWinter.Iso.Core
         public int InteriorMinY { get; set; }
         public int InteriorMaxX { get; set; }
         public int InteriorMaxY { get; set; }
+        /// <summary>
+        /// Non-rectangular footprint (L / U / corner notch). Null means the building is the
+        /// plain bounding rectangle (legacy behaviour).
+        /// </summary>
+        public IsoFootprint Footprint { get; set; }
         public string RoofArtKey { get; set; } = "tile_roof_snow";
         public bool HideRoofWhenInside { get; set; } = true;
         public bool IsEnterable { get; set; } = true;
@@ -292,6 +349,13 @@ namespace ConcreteWinter.Iso.Core
         public string BuildingId { get; set; } = string.Empty;
         public bool IsWall { get; set; }
         public string WallArtKey { get; set; } = string.Empty;
+        /// <summary>
+        /// Optional sparse facade overlay drawn on top of <see cref="WallArtKey"/>
+        /// (window / shutter / crack / stain / pipe / shop fascia). Empty means a plain
+        /// base wall. Kept separate from the base key so repeating a wall never repeats
+        /// a whole facade identity.
+        /// </summary>
+        public string WallDetailArtKey { get; set; } = string.Empty;
         public bool HideWallWhenInside { get; set; }
 
         public bool IsWalkableBase => !IsWall && Kind != IsoTileKind.Void;

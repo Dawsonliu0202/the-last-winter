@@ -63,11 +63,13 @@ namespace ConcreteWinter.Iso.Editor
                 s.spriteAlignment = (int)SpriteAlignment.Custom;
                 s.spritePivot = centerPivot ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 0f);
                 s.spriteBorder = Vector4.zero;
-                s.readable = false;
+                s.readable = file.StartsWith("tile_", System.StringComparison.OrdinalIgnoreCase)
+                             || file.StartsWith("wall_", System.StringComparison.OrdinalIgnoreCase);
             }
 
             importer.SetTextureSettings(s);
             importer.textureType = s.textureType;
+            importer.npotScale = TextureImporterNPOTScale.None;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.maxTextureSize = 2048;
             importer.isReadable = s.readable;
@@ -77,7 +79,7 @@ namespace ConcreteWinter.Iso.Editor
         {
             if (file == "ui_panel_inset") return 8;
             if (file.StartsWith("ui_panel_", System.StringComparison.Ordinal)) return 16;
-            if (file.StartsWith("ui_button_", System.StringComparison.Ordinal)) return 12;
+            if (file.StartsWith("ui_button_", System.StringComparison.Ordinal)) return 8;
             if (file.StartsWith("ui_tab_", System.StringComparison.Ordinal)) return 10;
             if (file.StartsWith("ui_tooltip", System.StringComparison.Ordinal)) return 8;
             if (file.StartsWith("ui_keycap", System.StringComparison.Ordinal)) return 6;

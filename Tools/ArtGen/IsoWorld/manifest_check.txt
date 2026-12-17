@@ -1,4 +1,4 @@
-PNG files generated: 89
+PNG files generated: 138
 Dimension / mode problems: none
 Non-FX sprites with accidental semi-transparent pixels: none
 Corner-transparency problems: none
@@ -6,24 +6,26 @@ Tile diamond fill (1024 opaque px): all ok
 Wall block structure (cap + 72px faces): all ok
 Character sheet cell borders transparent: all ok
 Off-palette colours: none
-Unique RGB colours used across pack: 62 (palette defines 62)
+Unique RGB colours used across pack: 78 (palette defines 82)
+Pixel-art richness gate (>=14 unique colours): all rebuilt props pass
+Sprites still below 14 colours (B2 debt, ground/roof tiles excluded): wall_det_graffiti=2, wall_det_stain=3, prop_fire_flame_2=4, prop_fire_flame_3=4, wall_det_crack=5, prop_fire_flame_0=5, prop_fire_flame_1=5, wall_det_pipe=7, prop_snowbank_a=7, prop_snowbank_b=7, wall_det_vent=8, wall_det_cornice=8, wall_det_sign_store=8, prop_ice_patch=8, wall_int_plaster=9, wall_int_panel=9, wall_int_concrete=9, prop_bare_tree=9, prop_paper_note=9, wall_base_concrete_a=10, wall_det_sign_zoo=10, prop_cardboard_box=10, wall_base_concrete_b=11, wall_int_tile=11, wall_det_sign_mall=11, prop_crate_a=11, prop_trash_can=11, prop_chair=11, wall_concrete_a=12, wall_base_plaster_a=12, wall_base_plaster_b=12, wall_det_shutter=12, wall_det_sign_pharmacy=12, wall_det_sign_repair=12, wall_base_siding_a=13, wall_base_siding_b=13, wall_det_sign_bank=13, wall_det_sign_residence=13, wall_det_sign_bakery=13, wall_det_sign_park=13, prop_bench=13, prop_pallet=13
 Tile readability (ground + store floors + roofs; snow-family share | mean adjacent luminance delta | % adjacent pairs with delta > 6):
-  tile_snow_a: snow 100.0% | adj-luma  5.46 | adj>6 14.3%
-  tile_snow_b: snow 100.0% | adj-luma  4.72 | adj>6 11.8%
-  tile_snow_c: snow 86.6% | adj-luma  9.01 | adj>6 18.7%
-  tile_snow_dirt: snow 77.4% | adj-luma 16.56 | adj>6 20.0%
-  tile_road_a: snow 21.3% | adj-luma 22.36 | adj>6 32.3%
-  tile_road_b: snow 25.0% | adj-luma 20.63 | adj>6 24.8%
-  tile_road_c: snow 22.1% | adj-luma 22.23 | adj>6 35.0%
+  tile_snow_a: snow  0.0% | adj-luma  5.60 | adj>6 39.0%
+  tile_snow_b: snow  0.0% | adj-luma  7.48 | adj>6 52.1%
+  tile_snow_c: snow  0.0% | adj-luma  4.76 | adj>6 33.1%
+  tile_snow_dirt: snow  0.0% | adj-luma 12.14 | adj>6 52.2%
+  tile_road_a: snow  0.0% | adj-luma  6.56 | adj>6 52.1%
+  tile_road_b: snow  0.0% | adj-luma  6.60 | adj>6 52.3%
+  tile_road_c: snow  0.0% | adj-luma  7.44 | adj>6 55.0%
   tile_sidewalk_a: snow 11.6% | adj-luma 16.98 | adj>6 33.6%
   tile_sidewalk_b: snow 17.4% | adj-luma 21.16 | adj>6 41.5%
-  tile_under_a: snow 15.6% | adj-luma 25.40 | adj>6 52.6%
-  tile_under_b: snow 18.9% | adj-luma 23.31 | adj>6 45.3%
+  tile_under_a: snow  0.0% | adj-luma  5.32 | adj>6 35.3%
+  tile_under_b: snow  0.0% | adj-luma  5.31 | adj>6 35.6%
   tile_floor_store_a: snow  0.0% | adj-luma  6.35 | adj>6 26.0%
   tile_floor_store_b: snow  1.0% | adj-luma  8.07 | adj>6 29.2%
   tile_roof_store: snow 29.0% | adj-luma 13.58 | adj>6 23.2%
   tile_roof_home: snow 32.6% | adj-luma 52.30 | adj>6 63.1%
-External PNGs in folder (not part of this pack): tile_bg_snowfield.png
-Preview written: preview.png (1800x8078)
+External PNGs in folder (not part of this pack): guard_sheet.png, laolang_sheet.png, passerby_a_sheet.png, passerby_b_sheet.png, passerby_c_sheet.png, prop_alert_bells.png, prop_bear_sign.png, prop_bed_foam.png, prop_bed_wood.png, prop_bush_snow.png, prop_chimney_stove.png, prop_coal_pile.png, prop_dead_tree.png, prop_glass_shards.png, prop_guard.png, prop_laolang.png, prop_legacy_corpse.png, prop_memory_clue.png, prop_passerby_a.png, prop_passerby_b.png, prop_passerby_c.png, prop_radio_prop.png, prop_rail_car.png, prop_reed_clump.png, prop_rolling_shutter.png, prop_shop_counter.png, prop_storage_crate.png, prop_subway_canopy.png, prop_thug.png, prop_tree_stump.png, prop_twigs.png, prop_windbreak_wall.png, prop_wood_furniture.png, prop_zone_signpost.png, prop_zoo_gate.png, thug_sheet.png, tile_bg_snowfield.png, tile_rail_track.png, tile_wood_deck.png
+Preview written: preview.png (1800x10282)
 Manifest written: C:\03-WorkSpace\20161215_THE_LAST_WINTER\Assets\_Project\Art\Iso\World\manifest.json
-Manifest asset entries: 89
+Manifest asset entries: 138

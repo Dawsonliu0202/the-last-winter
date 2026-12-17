@@ -17,8 +17,8 @@ namespace ConcreteWinter.Core.Simulation
             TryAddEntry(
                 "intro_day1",
                 new GameTime(1, 390, 0, TimePeriod.Dawn),
-                "十一点半的冷雨与高架桥",
-                "卖掉老破小还清官司赔偿后，兜里只剩十二块钱。军大衣、消防斧、旧背囊，还有路边捡的破小丑面具——先活着，再谈体面。",
+                "六点半，高架桥下",
+                "为了赔那场官司，老破小卖了，兜里只剩十二块。身上是军大衣，背后是旧背囊，手里有把消防斧。先在桥洞活下去。",
                 sanity: 100f,
                 bus: null);
         }
